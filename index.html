@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Енакиево — точки зарядки телефонов</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--panel2:#1e2530;--text:#f2f4f8;--dim:#9aa4b2;--amber:#ffb84d;--blue:#4da3ff;--green:#57d68d;--red:#ff7a7a;--violet:#b07cff;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+#app{display:flex;height:100%;overflow:hidden}
+#panel{width:390px;min-width:330px;background:var(--panel);border-right:1px solid #2a3038;display:flex;flex-direction:column;z-index:1000}
+#map{flex:1;background:#0e1116}
+header{padding:18px 18px 10px}
+h1{font-size:20px;line-height:1.15;margin:0 0 6px}
+.sub{color:var(--dim);font-size:12px;line-height:1.45}
+.badge{display:inline-block;background:var(--amber);color:#0e1116;font-weight:700;border-radius:999px;padding:2px 8px;font-size:12px;margin-left:6px}
+.search{margin:8px 18px 6px;display:flex;gap:8px}
+.search input{flex:1;background:var(--panel2);border:1px solid #2f3844;border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;outline:none}
+.search input:focus{border-color:var(--amber)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:6px 18px 10px}
+.chip{border:1px solid #2f3844;background:transparent;color:var(--dim);border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+.chip.active{background:var(--amber);color:#0e1116;border-color:var(--amber);font-weight:700}
+.chip.photo{border-color:#3a4a3a;color:#9ad6a0}
+.chip.photo.active{background:#57d68d;border-color:#57d68d;color:#0e1116}
+#list{flex:1;overflow:auto;padding:0 12px 14px}
+.item{display:flex;gap:10px;padding:10px;border-radius:12px;cursor:pointer;border:1px solid transparent;align-items:flex-start}
+.item:hover{background:var(--panel2);border-color:#2f3844}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:4px;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.item .txt{flex:1;min-width:0}
+.item b{font-size:14px}
+.item .addr{color:var(--dim);font-size:12px;margin-top:2px;line-height:1.35}
+.item .settle{color:#7f8a98;font-size:11px;margin-top:2px}
+.thumb{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;border:1px solid #2f3844}
+.legend{padding:10px 18px 14px;border-top:1px solid #2a3038;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11px;color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.note{padding:0 18px 14px;color:#7f8a98;font-size:10.5px;line-height:1.4}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.pin span{transform:rotate(45deg);font-size:14px;line-height:1;color:#0e1116;font-weight:900}
+.leaflet-popup-content-wrapper{background:#161b22;color:#f2f4f8;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.leaflet-popup-tip{background:#161b22}
+.leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.5}
+.leaflet-popup-content b{font-size:15px}
+.leaflet-popup-content a{color:var(--amber)}
+.leaflet-container a{color:var(--amber)}
+.ph{width:100%;max-width:276px;border-radius:8px;display:block;margin-bottom:9px;border:1px solid #2f3844}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(255,184,77,.25)!important}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:var(--amber)!important;color:#0e1116!important;font-weight:800}
+@media(max-width:760px){
+ #app{flex-direction:column}
+ #panel{width:100%;min-width:0;height:46%;order:2;border-right:none;border-top:1px solid #2a3038}
+ #map{height:54%;order:1}
+ header{padding:12px 14px 6px} h1{font-size:17px}
+ .search{margin:6px 14px} .filters{padding:4px 14px 8px} #list{padding:0 8px 10px} .legend{padding:8px 14px} .note{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <header>
+      <h1>Енакиево — где зарядить телефон <span class="badge">37</span></h1>
+      <div class="sub">37 торговых точек, 20 с фото-подтверждением. Зарядка мобильных устройств при отключении электроэнергии.</div>
+    </header>
+    <div class="search"><input id="q" type="search" placeholder="Поиск: магазин, улица, посёлок…"></div>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+    <div class="legend" id="legend"></div>
+    <div class="note">Координаты — геокодирование Яндекс.Карт, привязка к дому/участку. Проверяйте на месте. Данные: OSM, Яндекс.Карты. Фото: предоставлены для публикации. <a href="data/charge_points.geojson" download style="color:#ffb84d">GeoJSON</a></div>
+  </aside>
+  <main id="map"></main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+const points = [{"id": "exotika_metallurgov", "name": "Экзотика", "address": "пр. Металлургов, 27е", "settlement": "Енакиево", "lat": 48.217558, "lon": 38.206508, "district": "center", "photo": "exotika_metallurgov.jpg"}, {"id": "syrnoe_korolevstvo_metallurgov_27e", "name": "Сырное королевство", "address": "пр. Металлургов, 27е", "settlement": "Енакиево", "lat": 48.217585, "lon": 38.206558, "district": "center", "photo": "syrnoe_korolevstvo_metallurgov_27e.jpg"}, {"id": "yubileyniy_pervomayskaya_8", "name": "Юбилейный", "address": "ул. Первомайская, 8", "settlement": "Енакиево", "lat": 48.215046, "lon": 38.207113, "district": "center", "photo": "yubileyniy_pervomayskaya_8.jpg"}, {"id": "mir_vkusa_shcherbakova_131", "name": "Мир Вкуса", "address": "ул. Щербакова, 131", "settlement": "Енакиево", "lat": 48.221478, "lon": 38.209221, "district": "center", "photo": "mir_vkusa_shcherbakova_131.jpg"}, {"id": "izobilie_tiunova", "name": "Изобилие", "address": "ул. Тиунова, 64в", "settlement": "Енакиево", "lat": 48.214869, "lon": 38.212796, "district": "center", "photo": "izobilie_tiunova.jpg"}, {"id": "exotika_shcherbakova_92", "name": "Экзотика", "address": "ул. Щербакова, 92/1", "settlement": "Енакиево", "lat": 48.217282, "lon": 38.211008, "district": "center", "photo": ""}, {"id": "nautilus_sverdlova", "name": "Наутилус", "address": "ул. Свердлова, 82", "settlement": "Енакиево", "lat": 48.209189, "lon": 38.219012, "district": "center", "photo": "nautilus_sverdlova.jpg"}, {"id": "zoolux_shcherbakova_84", "name": "Зоолюкс", "address": "ул. Щербакова, 84А", "settlement": "Енакиево", "lat": 48.218249, "lon": 38.211017, "district": "center", "photo": ""}, {"id": "semeyniy_metallurgov_27a", "name": "Семейный", "address": "пр. Металлургов, 27а", "settlement": "Енакиево", "lat": 48.218363, "lon": 38.205205, "district": "center", "photo": "semeyniy_metallurgov_27a.jpg"}, {"id": "pechenyushka_metallurgov_27a", "name": "Печенюшка", "address": "пр. Металлургов, 27а", "settlement": "Енакиево", "lat": 48.21839, "lon": 38.20525, "district": "center", "photo": "pechenyushka_metallurgov_27a.jpg"}, {"id": "mir_vkusa_50let_23", "name": "Мир Вкуса", "address": "ул. 50 лет Октября, 23", "settlement": "Енакиево", "lat": 48.241428, "lon": 38.210802, "district": "center", "photo": ""}, {"id": "vash_magazin_burmistrova", "name": "Ваш магазин", "address": "пл. Бурмистрова, 4", "settlement": "Енакиево", "lat": 48.25074, "lon": 38.21144, "district": "center", "photo": "vash_magazin_burmistrova.jpg"}, {"id": "goryachiy_hleb_50let_11", "name": "Горячий хлеб", "address": "пр. 50 лет Октября, 11", "settlement": "Енакиево", "lat": 48.23643, "lon": 38.21241, "district": "center", "photo": ""}, {"id": "olesya_50let_66", "name": "Олеся", "address": "пр. 50 лет Октября, 66", "settlement": "Енакиево", "lat": 48.25017, "lon": 38.213021, "district": "center", "photo": "olesya_50let_66.jpg"}, {"id": "chelentano_lenina_12a", "name": "Челентано", "address": "пр. Ленина, 12а", "settlement": "Енакиево", "lat": 48.2175495, "lon": 38.2096963, "district": "center", "photo": "chelentano_lenina_12a.jpg"}, {"id": "rassvet_60let_70_37", "name": "Рассвет", "address": "ул. 60 лет СССР, 70/37", "settlement": "Енакиево", "lat": 48.214191, "lon": 38.202332, "district": "center", "photo": "rassvet_60let_70_37.jpg"}, {"id": "laim_60let_37d", "name": "Лайм", "address": "ул. 60 лет СССР, 37д", "settlement": "Енакиево", "lat": 48.211831, "lon": 38.20234, "district": "center", "photo": "laim_60let_37d.jpg"}, {"id": "sytyi_papa_60let_78a", "name": "Сытый папа", "address": "ул. 60 лет СССР, 78а", "settlement": "Енакиево", "lat": 48.216093, "lon": 38.202271, "district": "center", "photo": "sytyi_papa_60let_78a.jpg"}, {"id": "metallurg_metallurgov_31b", "name": "Металлург", "address": "пр. Металлургов, 31б", "settlement": "Енакиево", "lat": 48.21811, "lon": 38.20443, "district": "center", "photo": "metallurg_metallurgov_31b.jpg"}, {"id": "izobilie_menzhinskogo", "name": "Изобилие", "address": "ул. Менжинского, 55", "settlement": "Енакиево", "lat": 48.226845, "lon": 38.192773, "district": "vatutino", "photo": ""}, {"id": "lastochka_kommunisticheskaya_63", "name": "Ласточка", "address": "ул. Коммунистическая, 63а", "settlement": "Енакиево", "lat": 48.236826, "lon": 38.18122, "district": "vatutino", "photo": ""}, {"id": "kolos_lermontova", "name": "Колос", "address": "ул. Лермонтова, 113а", "settlement": "Енакиево", "lat": 48.22981, "lon": 38.186251, "district": "vatutino", "photo": ""}, {"id": "cheremushki_beregovogo_50a", "name": "Черемушки", "address": "пр. Берегового, 50а", "settlement": "Енакиево", "lat": 48.23634, "lon": 38.182936, "district": "vatutino", "photo": ""}, {"id": "nash_magazin_kommunisticheskaya_12", "name": "Наш магазин", "address": "ул. Коммунистическая, 12", "settlement": "Енакиево", "lat": 48.235199, "lon": 38.177142, "district": "vatutino", "photo": ""}, {"id": "zoolux_beregovogo_48a", "name": "Зоолюкс", "address": "пр. Берегового, 48а/2", "settlement": "Енакиево", "lat": 48.235565, "lon": 38.183224, "district": "vatutino", "photo": ""}, {"id": "batiskaf_mezhdlauka", "name": "Батискаф", "address": "ул. Межлаука, 17а", "settlement": "Енакиево", "lat": 48.263926, "lon": 38.209185, "district": "filtr", "photo": "batiskaf_mezhdlauka.jpg"}, {"id": "vash_magazin_vilyamsa_42", "name": "Ваш магазин", "address": "ул. Вильямса, 42", "settlement": "Енакиево", "lat": 48.263452, "lon": 38.208897, "district": "filtr", "photo": "vash_magazin_vilyamsa_42.jpg"}, {"id": "lastochka_gornyakov_10", "name": "Ласточка", "address": "пр. Горняков, 10", "settlement": "Енакиево", "lat": 48.24961, "lon": 38.21216, "district": "center", "photo": "lastochka_gornyakov_10.jpg"}, {"id": "savelyevskiy_mayakovskogo", "name": "Савельевский", "address": "ул. Маяковского, 11а", "settlement": "Енакиево", "lat": 48.197113, "lon": 38.171599, "district": "center", "photo": ""}, {"id": "mini_market_karlo_osipenko", "name": "Мини маркет Карло", "address": "ул. Осипенко, 10а", "settlement": "Карло-Марксово", "lat": 48.276676, "lon": 38.134679, "district": "village", "photo": ""}, {"id": "paradiz_korsun", "name": "Парадиз", "address": "ул. Вокзальная, 20", "settlement": "Корсунь", "lat": 48.195413, "lon": 38.105151, "district": "village", "photo": ""}, {"id": "olkhovatskaya_lenina_85a", "name": "Магазин", "address": "ул. Ленина, 85а", "settlement": "Ольховатка", "lat": 48.240492, "lon": 38.391579, "district": "village", "photo": ""}, {"id": "karlo_magistralnaya_16", "name": "Магазин", "address": "ул. Магистральная, 16", "settlement": "Карло-Марксово", "lat": 48.271572, "lon": 38.145827, "district": "village", "photo": ""}, {"id": "produkty_yunokommunarovsk_rakhmaninova", "name": "Продукты", "address": "ул. Рахманинова, 11", "settlement": "Юнокоммунаровск", "lat": 48.220332, "lon": 38.267872, "district": "satellite", "photo": "produkty_yunokommunarovsk_rakhmaninova.jpg"}, {"id": "lion_yunokommunarovsk_ilicha", "name": "Лион", "address": "ул. Ильича, 17", "settlement": "Юнокоммунаровск", "lat": 48.222967, "lon": 38.266497, "district": "satellite", "photo": "lion_yunokommunarovsk_ilicha.jpg"}, {"id": "uglegorsk_krasnaya_51a", "name": "Магазин", "address": "ул. Красная, 51а", "settlement": "Углегорск", "lat": 48.317477, "lon": 38.278804, "district": "satellite", "photo": ""}, {"id": "kristina_uglegorsk_nekrasova", "name": "Кристина", "address": "ул. Некрасова, 22", "settlement": "Углегорск", "lat": 48.311119, "lon": 38.260685, "district": "satellite", "photo": ""}];
+const colors = {"center": "#FFB84D", "vatutino": "#4DA3FF", "filtr": "#B07CFF", "village": "#57D68D", "satellite": "#FF7A7A"};
+const names = {"center": "Центр и юг", "vatutino": "Ватутино", "filtr": "Фильтровальная", "village": "Посёлки", "satellite": "Города-спутники"};
+const PHOTO_PREFIX = 'maps/photos/';
+const map = L.map('map', {zoomControl:false}).setView([48.235,38.205], 11);
+L.control.zoom({position:'bottomright'}).addTo(map);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+const carto = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  subdomains: 'abcd',
+  maxZoom: 20,
+  attribution: '&copy; OpenStreetMap &copy; <a href="https://carto.com/attributions">CARTO</a>'
+});
+L.control.layers({'OSM': osm, 'CARTO (fallback)': carto}, {}, {position:'topright'}).addTo(map);
+L.control.scale({metric:true, imperial:false, position:'bottomleft'}).addTo(map);
+const cluster = L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:44, spiderfyOnMaxZoom:true});
+const markers = {};
+function popup(p) {
+  const photo = p.photo ? `<a href="${PHOTO_PREFIX}${p.photo}" target="_blank" rel="noopener"><img class="ph" src="${PHOTO_PREFIX}${p.photo}" alt="${p.name}" loading="lazy"></a>` : '';
+  return `${photo}<b>${p.name}</b><br>${p.address}<br><span style="color:#9aa4b2">${p.settlement}</span><br><br>
+  <a href="https://yandex.ru/maps/?pt=${p.lon},${p.lat}&z=17" target="_blank" rel="noopener">Яндекс.Карты</a> ·
+  <a href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=17/${p.lat}/${p.lon}" target="_blank" rel="noopener">OSM</a> ·
+  <a href="https://www.google.com/maps?q=${p.lat},${p.lon}" target="_blank" rel="noopener">Google</a>`;
+}
+function icon(p) {
+  const c = colors[p.district] || '#ffb84d';
+  return L.divIcon({className:'', html:`<div class="pin" style="--c:${c}"><span>⚡</span></div>`, iconSize:[30,40], iconAnchor:[15,36], popupAnchor:[0,-32]});
+}
+function addMarker(p) {
+  const m = L.marker([p.lat,p.lon], {icon:icon(p)}).bindPopup(popup(p));
+  m._p = p; markers[p.id]=m; cluster.addLayer(m);
+}
+points.forEach(addMarker);
+map.addLayer(cluster);
+map.fitBounds(cluster.getBounds(), {padding:[30,30]});
+const list = document.getElementById('list');
+const filters = document.getElementById('filters');
+let active = 'all';
+let photoOnly = false;
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  list.innerHTML = '';
+  const visible = points.filter(p => (active==='all'||p.district===active) && (!photoOnly || p.photo) && (!q || (p.name+' '+p.address+' '+p.settlement).toLowerCase().includes(q)));
+  visible.forEach((p,i) => {
+    const el = document.createElement('div'); el.className='item';
+    const thumb = p.photo ? `<img class="thumb" src="${PHOTO_PREFIX}${p.photo}" alt="${p.name}" loading="lazy">` : '';
+    el.innerHTML = `<div class="dot" style="background:${colors[p.district]}"></div><div class="txt"><b>${p.name}</b><div class="addr">${p.address}</div><div class="settle">${p.settlement} · ${names[p.district]||''}${p.photo?' · фото':''}</div></div>${thumb}`;
+    el.onclick = () => { map.flyTo([p.lat,p.lon], 17, {duration:0.8}); markers[p.id].openPopup(); };
+    list.appendChild(el);
+  });
+  if (!visible.length) list.innerHTML = '<div style="color:#9aa4b2;padding:14px">Ничего не найдено</div>';
+}
+function buildFilters() {
+  const all = document.createElement('button'); all.className='chip active'; all.textContent='Все'; all.onclick=()=>{active='all';photoOnly=false;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));all.classList.add('active');render();}; filters.appendChild(all);
+  Object.keys(names).forEach(k => {
+    const b=document.createElement('button'); b.className='chip'; b.textContent=names[k]; b.onclick=()=>{active=k;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');render();}; filters.appendChild(b);
+  });
+  const ph=document.createElement('button'); ph.className='chip photo'; ph.textContent='📷 С фото'; ph.onclick=()=>{photoOnly=!photoOnly;ph.classList.toggle('active',photoOnly);render();}; filters.appendChild(ph);
+}
+buildFilters(); render();
+document.getElementById('q').addEventListener('input', render);
+const legend=document.getElementById('legend');
+Object.keys(names).forEach(k=>{const s=document.createElement('span');s.innerHTML=`<i style="background:${colors[k]}"></i>${names[k]}`;legend.appendChild(s);});
+</script>
+</body>
+</html>

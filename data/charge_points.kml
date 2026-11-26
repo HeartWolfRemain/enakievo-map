@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<name>Енакиево — точки зарядки телефонов</name>
+<Placemark><name>Экзотика</name><description>Экзотика — пр. Металлургов, 27е, Енакиево</description><Point><coordinates>38.206508,48.217558,0</coordinates></Point></Placemark>
+<Placemark><name>Сырное королевство</name><description>Сырное королевство — пр. Металлургов, 27е, Енакиево</description><Point><coordinates>38.206558,48.217585,0</coordinates></Point></Placemark>
+<Placemark><name>Юбилейный</name><description>Юбилейный — ул. Первомайская, 8, Енакиево</description><Point><coordinates>38.207113,48.215046,0</coordinates></Point></Placemark>
+<Placemark><name>Мир Вкуса</name><description>Мир Вкуса — ул. Щербакова, 131, Енакиево</description><Point><coordinates>38.209221,48.221478,0</coordinates></Point></Placemark>
+<Placemark><name>Изобилие</name><description>Изобилие — ул. Тиунова, 64в, Енакиево</description><Point><coordinates>38.212796,48.214869,0</coordinates></Point></Placemark>
+<Placemark><name>Экзотика</name><description>Экзотика — ул. Щербакова, 92/1, Енакиево</description><Point><coordinates>38.211008,48.217282,0</coordinates></Point></Placemark>
+<Placemark><name>Наутилус</name><description>Наутилус — ул. Свердлова, 82, Енакиево</description><Point><coordinates>38.219012,48.209189,0</coordinates></Point></Placemark>
+<Placemark><name>Зоолюкс</name><description>Зоолюкс — ул. Щербакова, 84А, Енакиево</description><Point><coordinates>38.211017,48.218249,0</coordinates></Point></Placemark>
+<Placemark><name>Семейный</name><description>Семейный — пр. Металлургов, 27а, Енакиево</description><Point><coordinates>38.205205,48.218363,0</coordinates></Point></Placemark>
+<Placemark><name>Печенюшка</name><description>Печенюшка — пр. Металлургов, 27а, Енакиево</description><Point><coordinates>38.20525,48.21839,0</coordinates></Point></Placemark>
+<Placemark><name>Мир Вкуса</name><description>Мир Вкуса — ул. 50 лет Октября, 23, Енакиево</description><Point><coordinates>38.210802,48.241428,0</coordinates></Point></Placemark>
+<Placemark><name>Ваш магазин</name><description>Ваш магазин — пл. Бурмистрова, 4, Енакиево</description><Point><coordinates>38.21144,48.25074,0</coordinates></Point></Placemark>
+<Placemark><name>Горячий хлеб</name><description>Горячий хлеб — пр. 50 лет Октября, 11, Енакиево</description><Point><coordinates>38.21241,48.23643,0</coordinates></Point></Placemark>
+<Placemark><name>Олеся</name><description>Олеся — пр. 50 лет Октября, 66, Енакиево</description><Point><coordinates>38.213021,48.25017,0</coordinates></Point></Placemark>
+<Placemark><name>Челентано</name><description>Челентано — пр. Ленина, 12а, Енакиево</description><Point><coordinates>38.2096963,48.2175495,0</coordinates></Point></Placemark>
+<Placemark><name>Рассвет</name><description>Рассвет — ул. 60 лет СССР, 70/37, Енакиево</description><Point><coordinates>38.202332,48.214191,0</coordinates></Point></Placemark>
+<Placemark><name>Лайм</name><description>Лайм — ул. 60 лет СССР, 37д, Енакиево</description><Point><coordinates>38.20234,48.211831,0</coordinates></Point></Placemark>
+<Placemark><name>Сытый папа</name><description>Сытый папа — ул. 60 лет СССР, 78а, Енакиево</description><Point><coordinates>38.202271,48.216093,0</coordinates></Point></Placemark>
+<Placemark><name>Металлург</name><description>Металлург — пр. Металлургов, 31б, Енакиево</description><Point><coordinates>38.20443,48.21811,0</coordinates></Point></Placemark>
+<Placemark><name>Изобилие</name><description>Изобилие — ул. Менжинского, 55, Енакиево</description><Point><coordinates>38.192773,48.226845,0</coordinates></Point></Placemark>
+<Placemark><name>Ласточка</name><description>Ласточка — ул. Коммунистическая, 63а, Енакиево</description><Point><coordinates>38.18122,48.236826,0</coordinates></Point></Placemark>
+<Placemark><name>Колос</name><description>Колос — ул. Лермонтова, 113а, Енакиево</description><Point><coordinates>38.186251,48.22981,0</coordinates></Point></Placemark>
+<Placemark><name>Черемушки</name><description>Черемушки — пр. Берегового, 50а, Енакиево</description><Point><coordinates>38.182936,48.23634,0</coordinates></Point></Placemark>
+<Placemark><name>Наш магазин</name><description>Наш магазин — ул. Коммунистическая, 12, Енакиево</description><Point><coordinates>38.177142,48.235199,0</coordinates></Point></Placemark>
+<Placemark><name>Зоолюкс</name><description>Зоолюкс — пр. Берегового, 48а/2, Енакиево</description><Point><coordinates>38.183224,48.235565,0</coordinates></Point></Placemark>
+<Placemark><name>Батискаф</name><description>Батискаф — ул. Межлаука, 17а, Енакиево</description><Point><coordinates>38.209185,48.263926,0</coordinates></Point></Placemark>
+<Placemark><name>Ваш магазин</name><description>Ваш магазин — ул. Вильямса, 42, Енакиево</description><Point><coordinates>38.208897,48.263452,0</coordinates></Point></Placemark>
+<Placemark><name>Ласточка</name><description>Ласточка — пр. Горняков, 10, Енакиево</description><Point><coordinates>38.21216,48.24961,0</coordinates></Point></Placemark>
+<Placemark><name>Савельевский</name><description>Савельевский — ул. Маяковского, 11а, Енакиево</description><Point><coordinates>38.171599,48.197113,0</coordinates></Point></Placemark>
+<Placemark><name>Мини маркет Карло</name><description>Мини маркет Карло — ул. Осипенко, 10а, Карло-Марксово</description><Point><coordinates>38.134679,48.276676,0</coordinates></Point></Placemark>
+<Placemark><name>Парадиз</name><description>Парадиз — ул. Вокзальная, 20, Корсунь</description><Point><coordinates>38.105151,48.195413,0</coordinates></Point></Placemark>
+<Placemark><name>Магазин</name><description>Магазин — ул. Ленина, 85а, Ольховатка</description><Point><coordinates>38.391579,48.240492,0</coordinates></Point></Placemark>
+<Placemark><name>Магазин</name><description>Магазин — ул. Магистральная, 16, Карло-Марксово</description><Point><coordinates>38.145827,48.271572,0</coordinates></Point></Placemark>
+<Placemark><name>Продукты</name><description>Продукты — ул. Рахманинова, 11, Юнокоммунаровск</description><Point><coordinates>38.267872,48.220332,0</coordinates></Point></Placemark>
+<Placemark><name>Лион</name><description>Лион — ул. Ильича, 17, Юнокоммунаровск</description><Point><coordinates>38.266497,48.222967,0</coordinates></Point></Placemark>
+<Placemark><name>Магазин</name><description>Магазин — ул. Красная, 51а, Углегорск</description><Point><coordinates>38.278804,48.317477,0</coordinates></Point></Placemark>
+<Placemark><name>Кристина</name><description>Кристина — ул. Некрасова, 22, Углегорск</description><Point><coordinates>38.260685,48.311119,0</coordinates></Point></Placemark>
+</Document></kml>

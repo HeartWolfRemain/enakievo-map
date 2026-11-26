@@ -1,0 +1,671 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.206508,
+     48.217558
+    ]
+   },
+   "properties": {
+    "id": "exotika_metallurgov",
+    "name": "Экзотика",
+    "address": "пр. Металлургов, 27е",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "exotika_metallurgov.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.206558,
+     48.217585
+    ]
+   },
+   "properties": {
+    "id": "syrnoe_korolevstvo_metallurgov_27e",
+    "name": "Сырное королевство",
+    "address": "пр. Металлургов, 27е",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "syrnoe_korolevstvo_metallurgov_27e.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.207113,
+     48.215046
+    ]
+   },
+   "properties": {
+    "id": "yubileyniy_pervomayskaya_8",
+    "name": "Юбилейный",
+    "address": "ул. Первомайская, 8",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "yubileyniy_pervomayskaya_8.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.209221,
+     48.221478
+    ]
+   },
+   "properties": {
+    "id": "mir_vkusa_shcherbakova_131",
+    "name": "Мир Вкуса",
+    "address": "ул. Щербакова, 131",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "mir_vkusa_shcherbakova_131.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.212796,
+     48.214869
+    ]
+   },
+   "properties": {
+    "id": "izobilie_tiunova",
+    "name": "Изобилие",
+    "address": "ул. Тиунова, 64в",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "izobilie_tiunova.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.211008,
+     48.217282
+    ]
+   },
+   "properties": {
+    "id": "exotika_shcherbakova_92",
+    "name": "Экзотика",
+    "address": "ул. Щербакова, 92/1",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.219012,
+     48.209189
+    ]
+   },
+   "properties": {
+    "id": "nautilus_sverdlova",
+    "name": "Наутилус",
+    "address": "ул. Свердлова, 82",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "nautilus_sverdlova.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.211017,
+     48.218249
+    ]
+   },
+   "properties": {
+    "id": "zoolux_shcherbakova_84",
+    "name": "Зоолюкс",
+    "address": "ул. Щербакова, 84А",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.205205,
+     48.218363
+    ]
+   },
+   "properties": {
+    "id": "semeyniy_metallurgov_27a",
+    "name": "Семейный",
+    "address": "пр. Металлургов, 27а",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "semeyniy_metallurgov_27a.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.20525,
+     48.21839
+    ]
+   },
+   "properties": {
+    "id": "pechenyushka_metallurgov_27a",
+    "name": "Печенюшка",
+    "address": "пр. Металлургов, 27а",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "pechenyushka_metallurgov_27a.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.210802,
+     48.241428
+    ]
+   },
+   "properties": {
+    "id": "mir_vkusa_50let_23",
+    "name": "Мир Вкуса",
+    "address": "ул. 50 лет Октября, 23",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.21144,
+     48.25074
+    ]
+   },
+   "properties": {
+    "id": "vash_magazin_burmistrova",
+    "name": "Ваш магазин",
+    "address": "пл. Бурмистрова, 4",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "vash_magazin_burmistrova.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.21241,
+     48.23643
+    ]
+   },
+   "properties": {
+    "id": "goryachiy_hleb_50let_11",
+    "name": "Горячий хлеб",
+    "address": "пр. 50 лет Октября, 11",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.213021,
+     48.25017
+    ]
+   },
+   "properties": {
+    "id": "olesya_50let_66",
+    "name": "Олеся",
+    "address": "пр. 50 лет Октября, 66",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "olesya_50let_66.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.2096963,
+     48.2175495
+    ]
+   },
+   "properties": {
+    "id": "chelentano_lenina_12a",
+    "name": "Челентано",
+    "address": "пр. Ленина, 12а",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "chelentano_lenina_12a.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.202332,
+     48.214191
+    ]
+   },
+   "properties": {
+    "id": "rassvet_60let_70_37",
+    "name": "Рассвет",
+    "address": "ул. 60 лет СССР, 70/37",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "rassvet_60let_70_37.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.20234,
+     48.211831
+    ]
+   },
+   "properties": {
+    "id": "laim_60let_37d",
+    "name": "Лайм",
+    "address": "ул. 60 лет СССР, 37д",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "laim_60let_37d.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.202271,
+     48.216093
+    ]
+   },
+   "properties": {
+    "id": "sytyi_papa_60let_78a",
+    "name": "Сытый папа",
+    "address": "ул. 60 лет СССР, 78а",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "sytyi_papa_60let_78a.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.20443,
+     48.21811
+    ]
+   },
+   "properties": {
+    "id": "metallurg_metallurgov_31b",
+    "name": "Металлург",
+    "address": "пр. Металлургов, 31б",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "metallurg_metallurgov_31b.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.192773,
+     48.226845
+    ]
+   },
+   "properties": {
+    "id": "izobilie_menzhinskogo",
+    "name": "Изобилие",
+    "address": "ул. Менжинского, 55",
+    "settlement": "Енакиево",
+    "district": "vatutino",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.18122,
+     48.236826
+    ]
+   },
+   "properties": {
+    "id": "lastochka_kommunisticheskaya_63",
+    "name": "Ласточка",
+    "address": "ул. Коммунистическая, 63а",
+    "settlement": "Енакиево",
+    "district": "vatutino",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.186251,
+     48.22981
+    ]
+   },
+   "properties": {
+    "id": "kolos_lermontova",
+    "name": "Колос",
+    "address": "ул. Лермонтова, 113а",
+    "settlement": "Енакиево",
+    "district": "vatutino",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.182936,
+     48.23634
+    ]
+   },
+   "properties": {
+    "id": "cheremushki_beregovogo_50a",
+    "name": "Черемушки",
+    "address": "пр. Берегового, 50а",
+    "settlement": "Енакиево",
+    "district": "vatutino",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.177142,
+     48.235199
+    ]
+   },
+   "properties": {
+    "id": "nash_magazin_kommunisticheskaya_12",
+    "name": "Наш магазин",
+    "address": "ул. Коммунистическая, 12",
+    "settlement": "Енакиево",
+    "district": "vatutino",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.183224,
+     48.235565
+    ]
+   },
+   "properties": {
+    "id": "zoolux_beregovogo_48a",
+    "name": "Зоолюкс",
+    "address": "пр. Берегового, 48а/2",
+    "settlement": "Енакиево",
+    "district": "vatutino",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.209185,
+     48.263926
+    ]
+   },
+   "properties": {
+    "id": "batiskaf_mezhdlauka",
+    "name": "Батискаф",
+    "address": "ул. Межлаука, 17а",
+    "settlement": "Енакиево",
+    "district": "filtr",
+    "photo": "batiskaf_mezhdlauka.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.208897,
+     48.263452
+    ]
+   },
+   "properties": {
+    "id": "vash_magazin_vilyamsa_42",
+    "name": "Ваш магазин",
+    "address": "ул. Вильямса, 42",
+    "settlement": "Енакиево",
+    "district": "filtr",
+    "photo": "vash_magazin_vilyamsa_42.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.21216,
+     48.24961
+    ]
+   },
+   "properties": {
+    "id": "lastochka_gornyakov_10",
+    "name": "Ласточка",
+    "address": "пр. Горняков, 10",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": "lastochka_gornyakov_10.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.171599,
+     48.197113
+    ]
+   },
+   "properties": {
+    "id": "savelyevskiy_mayakovskogo",
+    "name": "Савельевский",
+    "address": "ул. Маяковского, 11а",
+    "settlement": "Енакиево",
+    "district": "center",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.134679,
+     48.276676
+    ]
+   },
+   "properties": {
+    "id": "mini_market_karlo_osipenko",
+    "name": "Мини маркет Карло",
+    "address": "ул. Осипенко, 10а",
+    "settlement": "Карло-Марксово",
+    "district": "village",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.105151,
+     48.195413
+    ]
+   },
+   "properties": {
+    "id": "paradiz_korsun",
+    "name": "Парадиз",
+    "address": "ул. Вокзальная, 20",
+    "settlement": "Корсунь",
+    "district": "village",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.391579,
+     48.240492
+    ]
+   },
+   "properties": {
+    "id": "olkhovatskaya_lenina_85a",
+    "name": "Магазин",
+    "address": "ул. Ленина, 85а",
+    "settlement": "Ольховатка",
+    "district": "village",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.145827,
+     48.271572
+    ]
+   },
+   "properties": {
+    "id": "karlo_magistralnaya_16",
+    "name": "Магазин",
+    "address": "ул. Магистральная, 16",
+    "settlement": "Карло-Марксово",
+    "district": "village",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.267872,
+     48.220332
+    ]
+   },
+   "properties": {
+    "id": "produkty_yunokommunarovsk_rakhmaninova",
+    "name": "Продукты",
+    "address": "ул. Рахманинова, 11",
+    "settlement": "Юнокоммунаровск",
+    "district": "satellite",
+    "photo": "produkty_yunokommunarovsk_rakhmaninova.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.266497,
+     48.222967
+    ]
+   },
+   "properties": {
+    "id": "lion_yunokommunarovsk_ilicha",
+    "name": "Лион",
+    "address": "ул. Ильича, 17",
+    "settlement": "Юнокоммунаровск",
+    "district": "satellite",
+    "photo": "lion_yunokommunarovsk_ilicha.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.278804,
+     48.317477
+    ]
+   },
+   "properties": {
+    "id": "uglegorsk_krasnaya_51a",
+    "name": "Магазин",
+    "address": "ул. Красная, 51а",
+    "settlement": "Углегорск",
+    "district": "satellite",
+    "photo": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.260685,
+     48.311119
+    ]
+   },
+   "properties": {
+    "id": "kristina_uglegorsk_nekrasova",
+    "name": "Кристина",
+    "address": "ул. Некрасова, 22",
+    "settlement": "Углегорск",
+    "district": "satellite",
+    "photo": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+﻿id;name;address;settlement;lat;lon;district;photo
+exotika_metallurgov;Экзотика;пр. Металлургов, 27е;Енакиево;48.217558;38.206508;center;exotika_metallurgov.jpg
+syrnoe_korolevstvo_metallurgov_27e;Сырное королевство;пр. Металлургов, 27е;Енакиево;48.217585;38.206558;center;syrnoe_korolevstvo_metallurgov_27e.jpg
+yubileyniy_pervomayskaya_8;Юбилейный;ул. Первомайская, 8;Енакиево;48.215046;38.207113;center;yubileyniy_pervomayskaya_8.jpg
+mir_vkusa_shcherbakova_131;Мир Вкуса;ул. Щербакова, 131;Енакиево;48.221478;38.209221;center;mir_vkusa_shcherbakova_131.jpg
+izobilie_tiunova;Изобилие;ул. Тиунова, 64в;Енакиево;48.214869;38.212796;center;izobilie_tiunova.jpg
+exotika_shcherbakova_92;Экзотика;ул. Щербакова, 92/1;Енакиево;48.217282;38.211008;center;
+nautilus_sverdlova;Наутилус;ул. Свердлова, 82;Енакиево;48.209189;38.219012;center;nautilus_sverdlova.jpg
+zoolux_shcherbakova_84;Зоолюкс;ул. Щербакова, 84А;Енакиево;48.218249;38.211017;center;
+semeyniy_metallurgov_27a;Семейный;пр. Металлургов, 27а;Енакиево;48.218363;38.205205;center;semeyniy_metallurgov_27a.jpg
+pechenyushka_metallurgov_27a;Печенюшка;пр. Металлургов, 27а;Енакиево;48.21839;38.20525;center;pechenyushka_metallurgov_27a.jpg
+mir_vkusa_50let_23;Мир Вкуса;ул. 50 лет Октября, 23;Енакиево;48.241428;38.210802;center;
+vash_magazin_burmistrova;Ваш магазин;пл. Бурмистрова, 4;Енакиево;48.25074;38.21144;center;vash_magazin_burmistrova.jpg
+goryachiy_hleb_50let_11;Горячий хлеб;пр. 50 лет Октября, 11;Енакиево;48.23643;38.21241;center;
+olesya_50let_66;Олеся;пр. 50 лет Октября, 66;Енакиево;48.25017;38.213021;center;olesya_50let_66.jpg
+chelentano_lenina_12a;Челентано;пр. Ленина, 12а;Енакиево;48.2175495;38.2096963;center;chelentano_lenina_12a.jpg
+rassvet_60let_70_37;Рассвет;ул. 60 лет СССР, 70/37;Енакиево;48.214191;38.202332;center;rassvet_60let_70_37.jpg
+laim_60let_37d;Лайм;ул. 60 лет СССР, 37д;Енакиево;48.211831;38.20234;center;laim_60let_37d.jpg
+sytyi_papa_60let_78a;Сытый папа;ул. 60 лет СССР, 78а;Енакиево;48.216093;38.202271;center;sytyi_papa_60let_78a.jpg
+metallurg_metallurgov_31b;Металлург;пр. Металлургов, 31б;Енакиево;48.21811;38.20443;center;metallurg_metallurgov_31b.jpg
+izobilie_menzhinskogo;Изобилие;ул. Менжинского, 55;Енакиево;48.226845;38.192773;vatutino;
+lastochka_kommunisticheskaya_63;Ласточка;ул. Коммунистическая, 63а;Енакиево;48.236826;38.18122;vatutino;
+kolos_lermontova;Колос;ул. Лермонтова, 113а;Енакиево;48.22981;38.186251;vatutino;
+cheremushki_beregovogo_50a;Черемушки;пр. Берегового, 50а;Енакиево;48.23634;38.182936;vatutino;
+nash_magazin_kommunisticheskaya_12;Наш магазин;ул. Коммунистическая, 12;Енакиево;48.235199;38.177142;vatutino;
+zoolux_beregovogo_48a;Зоолюкс;пр. Берегового, 48а/2;Енакиево;48.235565;38.183224;vatutino;
+batiskaf_mezhdlauka;Батискаф;ул. Межлаука, 17а;Енакиево;48.263926;38.209185;filtr;batiskaf_mezhdlauka.jpg
+vash_magazin_vilyamsa_42;Ваш магазин;ул. Вильямса, 42;Енакиево;48.263452;38.208897;filtr;vash_magazin_vilyamsa_42.jpg
+lastochka_gornyakov_10;Ласточка;пр. Горняков, 10;Енакиево;48.24961;38.21216;center;lastochka_gornyakov_10.jpg
+savelyevskiy_mayakovskogo;Савельевский;ул. Маяковского, 11а;Енакиево;48.197113;38.171599;center;
+mini_market_karlo_osipenko;Мини маркет Карло;ул. Осипенко, 10а;Карло-Марксово;48.276676;38.134679;village;
+paradiz_korsun;Парадиз;ул. Вокзальная, 20;Корсунь;48.195413;38.105151;village;
+olkhovatskaya_lenina_85a;Магазин;ул. Ленина, 85а;Ольховатка;48.240492;38.391579;village;
+karlo_magistralnaya_16;Магазин;ул. Магистральная, 16;Карло-Марксово;48.271572;38.145827;village;
+produkty_yunokommunarovsk_rakhmaninova;Продукты;ул. Рахманинова, 11;Юнокоммунаровск;48.220332;38.267872;satellite;produkty_yunokommunarovsk_rakhmaninova.jpg
+lion_yunokommunarovsk_ilicha;Лион;ул. Ильича, 17;Юнокоммунаровск;48.222967;38.266497;satellite;lion_yunokommunarovsk_ilicha.jpg
+uglegorsk_krasnaya_51a;Магазин;ул. Красная, 51а;Углегорск;48.317477;38.278804;satellite;
+kristina_uglegorsk_nekrasova;Кристина;ул. Некрасова, 22;Углегорск;48.311119;38.260685;satellite;
