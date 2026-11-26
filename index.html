@@ -2,145 +2,803 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Енакиево — точки зарядки телефонов</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<meta name="description" content="Енакиево — интерактивная карта 37 торговых точек, где можно зарядить телефон при отключении электроэнергии. Фото-подтверждения, маршруты, спутник.">
+<title>Енакиево — где зарядить телефон</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23070B14%22/><path d=%22M58 8 26 56h20l-6 36 34-50H52z%22 fill=%22%23FFB84D%22/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 <style>
-:root{--bg:#0e1116;--panel:#161b22;--panel2:#1e2530;--text:#f2f4f8;--dim:#9aa4b2;--amber:#ffb84d;--blue:#4da3ff;--green:#57d68d;--red:#ff7a7a;--violet:#b07cff;}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-#app{display:flex;height:100%;overflow:hidden}
-#panel{width:390px;min-width:330px;background:var(--panel);border-right:1px solid #2a3038;display:flex;flex-direction:column;z-index:1000}
-#map{flex:1;background:#0e1116}
-header{padding:18px 18px 10px}
-h1{font-size:20px;line-height:1.15;margin:0 0 6px}
-.sub{color:var(--dim);font-size:12px;line-height:1.45}
-.badge{display:inline-block;background:var(--amber);color:#0e1116;font-weight:700;border-radius:999px;padding:2px 8px;font-size:12px;margin-left:6px}
-.search{margin:8px 18px 6px;display:flex;gap:8px}
-.search input{flex:1;background:var(--panel2);border:1px solid #2f3844;border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;outline:none}
-.search input:focus{border-color:var(--amber)}
-.filters{display:flex;flex-wrap:wrap;gap:6px;padding:6px 18px 10px}
-.chip{border:1px solid #2f3844;background:transparent;color:var(--dim);border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
-.chip.active{background:var(--amber);color:#0e1116;border-color:var(--amber);font-weight:700}
-.chip.photo{border-color:#3a4a3a;color:#9ad6a0}
-.chip.photo.active{background:#57d68d;border-color:#57d68d;color:#0e1116}
-#list{flex:1;overflow:auto;padding:0 12px 14px}
-.item{display:flex;gap:10px;padding:10px;border-radius:12px;cursor:pointer;border:1px solid transparent;align-items:flex-start}
-.item:hover{background:var(--panel2);border-color:#2f3844}
-.dot{width:12px;height:12px;border-radius:50%;margin-top:4px;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
-.item .txt{flex:1;min-width:0}
-.item b{font-size:14px}
-.item .addr{color:var(--dim);font-size:12px;margin-top:2px;line-height:1.35}
-.item .settle{color:#7f8a98;font-size:11px;margin-top:2px}
-.thumb{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;border:1px solid #2f3844}
-.legend{padding:10px 18px 14px;border-top:1px solid #2a3038;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11px;color:var(--dim)}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.note{padding:0 18px 14px;color:#7f8a98;font-size:10.5px;line-height:1.4}
-.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
-.pin span{transform:rotate(45deg);font-size:14px;line-height:1;color:#0e1116;font-weight:900}
-.leaflet-popup-content-wrapper{background:#161b22;color:#f2f4f8;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.leaflet-popup-tip{background:#161b22}
-.leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.5}
-.leaflet-popup-content b{font-size:15px}
-.leaflet-popup-content a{color:var(--amber)}
-.leaflet-container a{color:var(--amber)}
-.ph{width:100%;max-width:276px;border-radius:8px;display:block;margin-bottom:9px;border:1px solid #2f3844}
-.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(255,184,77,.25)!important}
-.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:var(--amber)!important;color:#0e1116!important;font-weight:800}
-@media(max-width:760px){
- #app{flex-direction:column}
- #panel{width:100%;min-width:0;height:46%;order:2;border-right:none;border-top:1px solid #2a3038}
- #map{height:54%;order:1}
- header{padding:12px 14px 6px} h1{font-size:17px}
- .search{margin:6px 14px} .filters{padding:4px 14px 8px} #list{padding:0 8px 10px} .legend{padding:8px 14px} .note{display:none}
+:root{
+  --bg:#070B14; --bg-2:#0A1120; --panel:#0D1627; --panel-2:#111D33; --panel-3:#16243D;
+  --text:#F3F7FF; --muted:#91A3BC; --muted-2:#657892; --line:rgba(255,255,255,.09);
+  --amber:#FFB84D; --amber-2:#FF9E2C; --blue:#4DA3FF; --green:#57D68D; --violet:#B07CFF; --coral:#FF7A7A;
+  --shadow:0 24px 60px rgba(0,0,0,.48); --radius:22px; --sheet-h:0px;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,a{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{text-decoration:none}
+::selection{background:rgba(255,184,77,.35)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+#app{position:relative;height:100%}
+#map{position:absolute;inset:0;background:#0A1120;z-index:1}
+.leaflet-container{background:#0A1120;font:inherit}
+.leaflet-control-attribution{background:rgba(7,11,20,.78)!important;color:var(--muted-2)!important;font-size:10px!important;backdrop-filter:blur(8px)}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-control-scale-line{background:rgba(7,11,20,.72)!important;border-color:rgba(255,255,255,.28)!important;color:var(--muted)!important;font-size:10px!important}
+
+/* ---------- brand / mobile top bar ---------- */
+#mobileTop{position:fixed;top:calc(10px + var(--safe-t));left:12px;right:12px;z-index:1100;display:none;align-items:center;gap:10px}
+.brand-pill{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(13,22,39,.82);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.brand-logo{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#08101E;font-size:17px;box-shadow:0 0 0 4px rgba(255,184,77,.14)}
+.brand-text b{display:block;font-size:14px;line-height:1.1;letter-spacing:.1px}
+.brand-text span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.top-actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(13,22,39,.82);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s,background .2s,border-color .2s;font-size:16px}
+.icon-btn:hover{transform:translateY(-2px);background:var(--panel-3);border-color:rgba(255,184,77,.4)}
+.icon-btn:active{transform:scale(.94)}
+
+/* ---------- panel ---------- */
+#panel{position:fixed;z-index:1200;top:0;left:0;bottom:0;width:430px;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(13,22,39,.98),rgba(9,16,29,.99));
+  border-right:1px solid var(--line);box-shadow:18px 0 60px rgba(0,0,0,.34)}
+#panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(420px 260px at 0% 0%,rgba(255,184,77,.12),transparent 65%),
+  radial-gradient(420px 300px at 110% 18%,rgba(77,163,255,.10),transparent 70%)}
+.sheet-grab{display:none}
+.panel-head{position:relative;padding:24px 22px 12px;flex:none}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--amber);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:10px}
+.eyebrow .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(87,214,141,.13);animation:blink 2.6s infinite}
+.title-row{display:flex;align-items:flex-start;gap:10px}
+h1{margin:0;font-size:27px;line-height:1.06;letter-spacing:-.7px;font-weight:850;background:linear-gradient(120deg,#fff 10%,#FFE0AE 55%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.count-pill{flex:none;min-width:40px;height:30px;padding:0 10px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#08101E;font-weight:900;font-size:14px;box-shadow:0 8px 22px rgba(255,184,77,.24);animation:pop .5s both}
+.sub{margin:9px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5;max-width:360px}
+.sub b{color:#DDE7F6}
+.head-actions{display:flex;gap:8px;margin-top:14px}
+.soft-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);color:#DCE6F5;font-size:12px;font-weight:650;transition:.2s}
+.soft-btn:hover{background:var(--panel-3);border-color:rgba(255,184,77,.35);transform:translateY(-1px)}
+.soft-btn i{color:var(--amber);font-size:12px}
+.soft-btn--app{background:linear-gradient(135deg,rgba(255,184,77,.18),rgba(255,158,44,.08));border-color:rgba(255,184,77,.35);color:#FFE3B8}
+
+/* tabs */
+.tabs{position:relative;display:flex;gap:4px;margin:14px 16px 0;padding:4px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);flex:none}
+.tab{flex:1;height:38px;border-radius:11px;color:var(--muted);font-size:12px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:7px;transition:.22s;white-space:nowrap}
+.tab i{font-size:12px;opacity:.8}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.tab.active{color:#08101E;background:linear-gradient(135deg,var(--amber),var(--amber-2));box-shadow:0 6px 18px rgba(255,184,77,.2)}
+.tab.active i{opacity:1}
+.panels{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.view{display:none;flex:1;min-height:0;flex-direction:column}
+.view.active{display:flex}
+
+/* search + filters */
+.search-wrap{position:relative;margin:14px 16px 8px;flex:none}
+.search-wrap i.lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted-2);font-size:13px}
+#search{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.045);padding:0 78px 0 40px;font-size:13.5px;color:var(--text);outline:none;transition:.2s}
+#search::placeholder{color:var(--muted-2)}
+#search::-webkit-search-cancel-button,#search::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#search:not(:placeholder-shown) ~ .search-hint .kbd{display:none}
+#search:focus{border-color:rgba(255,184,77,.65);background:rgba(255,255,255,.07);box-shadow:0 0 0 4px rgba(255,184,77,.08)}
+.search-hint{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px}
+.kbd{font-size:10px;color:var(--muted-2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:rgba(255,255,255,.03)}
+#clearSearch{width:28px;height:28px;border-radius:8px;display:none;place-items:center;color:var(--muted);background:rgba(255,255,255,.06);font-size:11px}
+#clearSearch.show{display:grid}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none;flex:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:33px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.chip i{font-size:10px;opacity:.8}
+.chip:hover{color:var(--text);border-color:rgba(255,255,255,.2);transform:translateY(-1px)}
+.chip.active{background:rgba(255,184,77,.16);border-color:rgba(255,184,77,.55);color:#FFD791}
+.chip--photo.active{background:rgba(87,214,141,.16);border-color:rgba(87,214,141,.5);color:#A8EFC5}
+.list-meta{display:flex;align-items:center;justify-content:space-between;padding:0 18px 8px;color:var(--muted-2);font-size:11px;flex:none}
+.sort-btn{display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:650}
+.sort-btn.active{color:#FFD791;border-color:rgba(255,184,77,.4);background:rgba(255,184,77,.1)}
+.sort-btn i{font-size:10px}
+
+/* list */
+.list{flex:1;overflow-y:auto;padding:0 12px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent;overscroll-behavior:contain}
+.list::-webkit-scrollbar{width:6px}
+.list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px}
+.card{display:flex;gap:11px;padding:9px;border-radius:16px;border:1px solid transparent;cursor:pointer;position:relative;transition:background .2s,border-color .2s,transform .2s;animation:fadeUp .42s both;opacity:0}
+.card:hover{background:rgba(255,255,255,.045);border-color:var(--line);transform:translateY(-1px)}
+.card.active{background:rgba(255,184,77,.075);border-color:rgba(255,184,77,.36)}
+.card-photo{width:66px;height:66px;border-radius:12px;flex:none;overflow:hidden;position:relative;background:var(--panel-3)}
+.card-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.card-photo--empty{display:grid;place-items:center;color:var(--muted-2);font-size:19px}
+.card-photo .cam{position:absolute;right:4px;bottom:4px;width:18px;height:18px;border-radius:50%;background:rgba(7,11,20,.78);display:grid;place-items:center;font-size:8px;color:#A8EFC5;border:1px solid rgba(255,255,255,.16)}
+.card-main{flex:1;min-width:0;padding:2px 0}
+.card-title{display:flex;align-items:center;gap:7px;min-width:0}
+.card-title h3{margin:0;font-size:13.5px;line-height:1.25;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.card .addr{margin:4px 0 0;color:var(--muted);font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .addr i{font-size:9px;color:var(--muted-2);margin-right:4px}
+.card .settle{margin:3px 0 0;color:var(--muted-2);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.distance{font-size:10.5px;color:var(--amber);font-weight:750;display:none;align-items:center;gap:4px}
+.distance.show{display:inline-flex}
+.mini-route{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:8px;background:rgba(255,184,77,.12);border:1px solid rgba(255,184,77,.22);color:#FFD18A;font-size:10px;font-weight:700;transition:.2s}
+.mini-route:hover{background:var(--amber);color:#08101E}
+.empty{padding:34px 20px;text-align:center;color:var(--muted-2);font-size:12.5px;line-height:1.6}
+.empty i{display:block;font-size:28px;margin-bottom:10px;color:var(--muted);opacity:.6}
+
+/* photos view */
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:9px;padding:14px 16px 22px;overflow-y:auto;flex:1;align-content:start}
+.photo-tile{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--panel-3);border:1px solid var(--line);animation:fadeUp .45s both}
+.photo-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.photo-tile:hover img{transform:scale(1.06)}
+.photo-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(4,8,15,.88))}
+.photo-cap{position:absolute;left:9px;right:9px;bottom:8px;z-index:2;text-align:left}
+.photo-cap b{display:block;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo-cap span{display:block;font-size:9.5px;color:rgba(255,255,255,.64);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo-zoom{position:absolute;right:8px;top:8px;z-index:2;width:24px;height:24px;border-radius:8px;background:rgba(7,11,20,.68);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-size:9px;color:#fff;opacity:0;transition:.2s}
+.photo-tile:hover .photo-zoom{opacity:1}
+
+/* info view */
+.info{overflow-y:auto;padding:16px 16px 26px;flex:1}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.stat{padding:14px;border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line)}
+.stat b{display:block;font-size:24px;line-height:1;letter-spacing:-.5px;color:var(--amber)}
+.stat span{display:block;margin-top:5px;font-size:10.5px;color:var(--muted);line-height:1.35}
+.info-card{padding:15px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);margin-bottom:10px}
+.info-card h4{margin:0 0 7px;font-size:12.5px;display:flex;align-items:center;gap:7px}
+.info-card h4 i{color:var(--amber);font-size:11px}
+.info-card p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.6}
+.info-card a{color:#FFD18A;border-bottom:1px dotted rgba(255,209,138,.4)}
+.info-links{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.info-link{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:11.5px;color:#DCE6F5;transition:.2s}
+.info-link:hover{background:rgba(255,184,77,.09);border-color:rgba(255,184,77,.3);transform:translateX(2px)}
+.info-link i{width:18px;text-align:center;color:var(--amber)}
+.info-link span{margin-left:auto;color:var(--muted-2);font-size:10px}
+.warn{border-color:rgba(255,184,77,.22);background:rgba(255,184,77,.055)}
+.warn h4 i{color:var(--amber)}
+
+/* map fabs */
+.map-fabs{position:fixed;z-index:1100;right:14px;bottom:calc(16px + var(--safe-b));display:flex;flex-direction:column;gap:8px;align-items:flex-end;transition:bottom .28s cubic-bezier(.2,.8,.2,1),opacity .2s,transform .2s}
+.fab{height:46px;min-width:46px;padding:0 13px;border-radius:14px;background:rgba(13,22,39,.9);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:#E8EFFB;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.36);backdrop-filter:blur(18px);transition:.2s}
+.fab:hover{background:var(--panel-3);border-color:rgba(255,184,77,.4);transform:translateY(-2px)}
+.fab:active{transform:scale(.95)}
+.fab .fab-label{font-size:10.5px;font-weight:700;color:var(--muted);display:none}
+.fab--primary{background:linear-gradient(135deg,var(--amber),var(--amber-2));border-color:transparent;color:#08101E;box-shadow:0 12px 30px rgba(255,184,77,.28)}
+.fab--primary .fab-label{color:#08101E;opacity:.78}
+.fab--primary:hover{background:linear-gradient(135deg,#FFC96D,var(--amber));color:#08101E}
+.fab.loading i{animation:spin .8s linear infinite}
+.zoom-stack{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:rgba(13,22,39,.9);backdrop-filter:blur(18px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.zoom-stack button{width:46px;height:40px;color:#E8EFFB;font-size:17px;display:grid;place-items:center;transition:.2s}
+.zoom-stack button:hover{background:var(--panel-3);color:var(--amber)}
+.zoom-stack button+button{border-top:1px solid var(--line)}
+.layer-pill{display:none;font-size:9px;color:var(--muted-2);margin-top:-4px;padding-right:4px}
+
+/* layer modal */
+.modal{position:fixed;inset:0;z-index:1800;display:none;align-items:flex-end;justify-content:center;background:rgba(3,6,12,.55);backdrop-filter:blur(6px);padding:0}
+.modal.open{display:flex;animation:fade .18s}
+.modal-card{width:100%;max-width:430px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + var(--safe-b));box-shadow:var(--shadow);animation:slideUp .28s cubic-bezier(.2,.8,.2,1)}
+.modal-head{display:flex;align-items:center;gap:10px;padding:0 4px 12px}
+.modal-head h3{margin:0;font-size:15px}
+.modal-head button{margin-left:auto;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--muted)}
+.layer-list{display:flex;flex-direction:column;gap:7px}
+.layer-option{display:flex;align-items:center;gap:11px;padding:11px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left;transition:.2s}
+.layer-option:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.layer-option.active{background:rgba(255,184,77,.11);border-color:rgba(255,184,77,.45)}
+.layer-icon{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--amber);font-size:14px;flex:none}
+.layer-option.active .layer-icon{background:var(--amber);color:#08101E}
+.layer-text b{display:block;font-size:12.5px}
+.layer-text span{display:block;font-size:10.5px;color:var(--muted-2);margin-top:2px}
+.layer-check{margin-left:auto;color:var(--amber);opacity:0;font-size:13px}
+.layer-option.active .layer-check{opacity:1}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;background:rgba(3,6,12,.96);backdrop-filter:blur(10px);padding:calc(14px + var(--safe-t)) 14px calc(18px + var(--safe-b))}
+.lightbox.open{display:flex;animation:fade .2s}
+.lb-top{display:flex;align-items:center;gap:10px;flex:none}
+.lb-count{color:var(--muted);font-size:11px;letter-spacing:.8px}
+.lb-close{margin-left:auto;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:16px}
+.lb-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 0}
+.lb-stage img{max-width:100%;max-height:100%;border-radius:14px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:pop .3s}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:52px;border-radius:13px;background:rgba(10,17,32,.72);border:1px solid var(--line);display:grid;place-items:center;font-size:16px;backdrop-filter:blur(12px);transition:.2s}
+.lb-nav:hover{background:var(--amber);color:#08101E}
+.lb-prev{left:0}.lb-next{right:0}
+.lb-cap{flex:none;text-align:center;padding:4px 52px}
+.lb-cap b{display:block;font-size:15px}
+.lb-cap span{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(26px + var(--safe-b) + var(--sheet-h));transform:translate(-50%,16px);z-index:2200;padding:10px 15px;border-radius:12px;background:rgba(18,30,51,.96);border:1px solid rgba(255,184,77,.4);box-shadow:0 16px 40px rgba(0,0,0,.5);font-size:12px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast i{color:var(--amber);margin-right:6px}
+
+/* leaflet pins / clusters / popup */
+.pin-wrap{background:transparent!important;border:0!important}
+.pin{position:relative;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c,#FFB84D);border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.08);display:grid;place-items:center;animation:drop .38s cubic-bezier(.2,.9,.3,1.3) both;transition:filter .2s}
+.pin i{transform:rotate(45deg);font-size:14px;color:#08101E;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.pin:hover{filter:brightness(1.12)}
+.pin--active{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 6px rgba(255,184,77,.28);animation:pulsePin 1.8s infinite}
+.pin--photo:after{content:"";position:absolute;right:-1px;top:-1px;width:8px;height:8px;border-radius:50%;background:#57D68D;border:1.5px solid #fff}
+.cluster-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#FFD18A,var(--amber) 62%,var(--amber-2));color:#08101E;font-size:13px;font-weight:900;border:2px solid rgba(255,255,255,.92);box-shadow:0 8px 22px rgba(0,0,0,.42),0 0 0 7px rgba(255,184,77,.14);animation:pop .3s both}
+.cluster-icon span{transform:translateY(-.5px)}
+.leaflet-popup-content-wrapper{background:rgba(13,22,39,.97)!important;color:var(--text)!important;border:1px solid rgba(255,255,255,.13);border-radius:18px!important;box-shadow:0 24px 60px rgba(0,0,0,.55)!important;backdrop-filter:blur(20px)}
+.leaflet-popup-content{margin:12px!important;width:272px!important;font-size:12.5px;line-height:1.5}
+.leaflet-popup-tip{background:#0D1627!important}
+.leaflet-popup-close-button{color:var(--muted)!important;font-size:20px!important;top:6px!important;right:8px!important}
+.popup-photo{width:100%;height:148px;object-fit:cover;border-radius:12px;display:block;margin-bottom:9px;background:var(--panel-3)}
+.popup-title{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;line-height:1.25}
+.popup-title .dot{width:8px;height:8px}
+.popup-addr{color:var(--muted);font-size:11.5px;margin-top:5px;line-height:1.4}
+.popup-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:9.5px;color:var(--muted)}
+.badge--photo{color:#A8EFC5;border-color:rgba(87,214,141,.3);background:rgba(87,214,141,.08)}
+.popup-actions{display:flex;gap:6px;margin-top:10px}
+.popup-btn{flex:1;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:750;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#DCE6F5;transition:.2s}
+.popup-btn:hover{background:rgba(255,255,255,.11)}
+.popup-btn--main{background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#08101E;border-color:transparent}
+.popup-btn--main:hover{background:linear-gradient(135deg,#FFC96D,var(--amber))}
+.user-dot{width:18px;height:18px;border-radius:50%;background:#4DA3FF;border:3px solid #fff;box-shadow:0 0 0 7px rgba(77,163,255,.22),0 0 24px rgba(77,163,255,.7);animation:userPulse 2s infinite}
+
+/* states */
+.hidden{display:none!important}
+.skeleton{height:82px;border-radius:15px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:shimmer 1.4s infinite;margin-bottom:8px}
+
+/* desktop map padding */
+@media(min-width:861px){
+  #map{left:430px}
+  .map-fabs{right:16px;top:88px;bottom:auto}
+  .fab .fab-label{display:inline}
+  .layer-pill{display:block}
+  #mobileTop{display:none}
+  #toast{bottom:28px;left:calc(430px + (100vw - 430px)/2)}
+  .chips{flex-wrap:wrap;overflow:visible}
+  .modal{align-items:center}
+  .modal-card{border-radius:24px;max-height:86vh;overflow-y:auto}
+}
+/* mobile sheet */
+@media(max-width:860px){
+  #mobileTop{display:flex}
+  #panel{top:auto;right:0;bottom:0;width:100%;height:52vh;border-right:0;border-top:1px solid rgba(255,255,255,.12);border-radius:24px 24px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.5);transition:height .3s cubic-bezier(.2,.8,.2,1);overflow:clip}
+  #panel.sheet--peek{height:192px}
+  #panel.sheet--half{height:52vh}
+  #panel.sheet--full{height:89vh}
+  #panel.sheet--peek .panel-head .sub,#panel.sheet--peek .head-actions{display:none}
+  #panel.sheet--peek .panel-head{padding:10px 16px 2px}
+  #panel.sheet--peek .eyebrow{margin-bottom:4px;font-size:9.5px}
+  #panel.sheet--peek h1{font-size:20px}
+  #panel.sheet--peek .tabs{margin-top:8px}
+  #panel.sheet--peek .panels{opacity:0;pointer-events:none}
+  #panel.sheet--full ~ .map-fabs{opacity:0;pointer-events:none;transform:translateY(10px)}
+  .sheet-grab{display:flex;height:22px;align-items:center;justify-content:center;flex:none;touch-action:none;cursor:grab}
+  .sheet-grab span{width:42px;height:4px;border-radius:99px;background:rgba(255,255,255,.24)}
+  .panel-head{padding:8px 18px 8px}
+  .title-row h1{font-size:24px}
+  .sub{font-size:11.5px;margin-top:6px}
+  .head-actions{margin-top:9px}
+  .head-actions .soft-btn{height:34px;font-size:11px;padding:0 10px}
+  .tabs{margin:8px 12px 0}
+  .tab{height:36px;font-size:11px;gap:5px}
+  .tab i{font-size:10.5px}
+  .search-wrap{margin:12px 12px 7px}
+  #search{height:44px;font-size:13px}
+  .chips{padding:2px 12px 8px}
+  .list{padding:0 8px 18px}
+  .list-meta{padding:0 14px 6px}
+  .card{padding:8px;border-radius:14px}
+  .card-photo{width:58px;height:58px;border-radius:10px}
+  .card-title h3{font-size:12.5px}
+  .card .addr{font-size:10.8px}
+  .card .settle{font-size:9.8px}
+  .mini-route{height:24px;font-size:9.5px}
+  .photo-grid{padding:10px 12px 18px;gap:7px}
+  .info{padding:12px 12px 22px}
+  .stat b{font-size:21px}
+  .map-fabs{bottom:calc(var(--sheet-h) + 12px);right:12px}
+  .fab{height:44px;min-width:44px;border-radius:13px;font-size:14px;padding:0 11px}
+  .fab .fab-label{display:inline;font-size:10px}
+  .zoom-stack button{width:44px;height:38px}
+  .layer-pill{display:none}
+  #toast{bottom:calc(24px + var(--safe-b))}
+  .modal{align-items:flex-end}
+}
+@media(max-width:390px){
+  .title-row h1{font-size:22px}
+  .count-pill{height:27px;min-width:36px;font-size:12px}
+  .tab{font-size:10.5px;gap:4px}
+  .tab i{display:none}
+  .head-actions .soft-btn span{display:none}
+  .head-actions .soft-btn{width:38px;padding:0;justify-content:center}
+  .head-actions .soft-btn i{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}100%{opacity:1;transform:scale(1)}}
+@keyframes drop{0%{opacity:0;transform:rotate(-45deg) translate(8px,-14px) scale(.8)}100%{opacity:1;transform:rotate(-45deg) translate(0,0) scale(1)}}
+@keyframes pulsePin{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 5px rgba(255,184,77,.22)}50%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 10px rgba(255,184,77,.08)}}
+@keyframes userPulse{0%,100%{box-shadow:0 0 0 6px rgba(77,163,255,.2),0 0 20px rgba(77,163,255,.55)}50%{box-shadow:0 0 0 12px rgba(77,163,255,.04),0 0 28px rgba(77,163,255,.8)}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(18px);opacity:.5}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
 <div id="app">
-  <aside id="panel">
-    <header>
-      <h1>Енакиево — где зарядить телефон <span class="badge">37</span></h1>
-      <div class="sub">37 торговых точек, 20 с фото-подтверждением. Зарядка мобильных устройств при отключении электроэнергии.</div>
-    </header>
-    <div class="search"><input id="q" type="search" placeholder="Поиск: магазин, улица, посёлок…"></div>
-    <div class="filters" id="filters"></div>
-    <div id="list"></div>
-    <div class="legend" id="legend"></div>
-    <div class="note">Координаты — геокодирование Яндекс.Карт, привязка к дому/участку. Проверяйте на месте. Данные: OSM, Яндекс.Карты. Фото: предоставлены для публикации. <a href="data/charge_points.geojson" download style="color:#ffb84d">GeoJSON</a></div>
+  <div id="map" aria-label="Карта точек зарядки"></div>
+
+  <div id="mobileTop">
+    <div class="brand-pill">
+      <div class="brand-logo"><i class="fa-solid fa-bolt"></i></div>
+      <div class="brand-text"><b>Енакиево</b><span>где зарядить телефон</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnMobileSearch" aria-label="Поиск"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="icon-btn" id="btnMobileLayers" aria-label="Слои карты"><i class="fa-solid fa-layer-group"></i></button>
+      <button class="icon-btn" id="btnMobileShare" aria-label="Поделиться"><i class="fa-solid fa-share-nodes"></i></button>
+    </div>
+  </div>
+
+  <aside id="panel" class="sheet--half" aria-label="Список точек">
+    <div class="sheet-grab" id="sheetGrab" role="button" aria-label="Развернуть панель" tabindex="0"><span></span></div>
+    <div class="panel-head">
+      <div class="eyebrow"><span class="live-dot"></span> Енакиево и городской округ</div>
+      <div class="title-row">
+        <h1>Где зарядить телефон</h1>
+        <span class="count-pill" id="countPill">37</span>
+      </div>
+      <p class="sub"><b>37 торговых точек</b>, где можно зарядить мобильное устройство при отключении света. <b>20</b> — с фото-подтверждением.</p>
+      <div class="head-actions">
+        <button class="soft-btn" id="btnShare" aria-label="Поделиться картой"><i class="fa-solid fa-share-nodes"></i><span>Поделиться</span></button>
+        <a class="soft-btn soft-btn--app" href="https://github.com/HeartWolfRemain/enakievo-map/releases/latest" target="_blank" rel="noopener"><i class="fa-brands fa-android"></i><span>Приложение</span></a>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="points" role="tab" aria-selected="true"><i class="fa-solid fa-location-dot"></i>Точки</button>
+      <button class="tab" data-tab="photos" role="tab" aria-selected="false"><i class="fa-solid fa-camera"></i>Фото</button>
+      <button class="tab" data-tab="info" role="tab" aria-selected="false"><i class="fa-solid fa-circle-info"></i>Инфо</button>
+    </div>
+
+    <div class="panels">
+      <section class="view active" data-view="points" role="tabpanel">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass lead"></i>
+          <input id="search" type="search" placeholder="Магазин, улица, посёлок…" autocomplete="off" aria-label="Поиск по точкам">
+          <div class="search-hint"><span class="kbd">/</span><button id="clearSearch" aria-label="Очистить"><i class="fa-solid fa-xmark"></i></button></div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="list-meta"><span id="resultCount"></span><button class="sort-btn" id="sortBtn"><i class="fa-solid fa-arrow-down-short-wide"></i><span>Ближе</span></button></div>
+        <div class="list" id="list"></div>
+      </section>
+
+      <section class="view" data-view="photos" role="tabpanel">
+        <div class="photo-grid" id="photoGrid"></div>
+      </section>
+
+      <section class="view" data-view="info" role="tabpanel">
+        <div class="info">
+          <div class="stat-grid">
+            <div class="stat"><b>37</b><span>торговых точек</span></div>
+            <div class="stat"><b>20</b><span>фото-подтверждений</span></div>
+            <div class="stat"><b>9</b><span>новых адресов</span></div>
+            <div class="stat"><b>5</b><span>районов и посёлков</span></div>
+          </div>
+          <div class="info-card warn">
+            <h4><i class="fa-solid fa-triangle-exclamation"></i>Проверяйте на месте</h4>
+            <p>Координаты получены геокодированием Яндекс.Карт и сверены с OSM, где это возможно. Точность — уровень дома или участка, но не гарантируется.</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fa-solid fa-layer-group"></i>Карты и данные</h4>
+            <p>Основной слой — OpenStreetMap. Дополнительно: подробная HOT, рельеф OpenTopoMap, спутник Esri и гибрид с подписями. Все слои переключаются кнопкой «Слои».</p>
+            <div class="info-links">
+              <a class="info-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><i class="fa-solid fa-map"></i>OpenStreetMap<span>ODbL</span></a>
+              <a class="info-link" href="https://opentopomap.org" target="_blank" rel="noopener"><i class="fa-solid fa-mountain-sun"></i>OpenTopoMap<span>CC-BY-SA</span></a>
+              <a class="info-link" href="https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery" target="_blank" rel="noopener"><i class="fa-solid fa-satellite"></i>Esri World Imagery<span>спутник</span></a>
+            </div>
+          </div>
+          <div class="info-card">
+            <h4><i class="fa-brands fa-android"></i>Android-приложение</h4>
+            <p>Нативная карта, поиск, фильтры, фото и удобная навигация к точке. APK — в GitHub Releases.</p>
+            <div class="info-links">
+              <a class="info-link" href="https://github.com/HeartWolfRemain/enakievo-map/releases/latest" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i>Скачать APK<span>GitHub</span></a>
+              <a class="info-link" href="https://github.com/HeartWolfRemain/enakievo-map" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>Исходный код<span>Kotlin</span></a>
+              <a class="info-link" href="data/charge_points.geojson" download><i class="fa-solid fa-file-code"></i>GeoJSON<span>данные</span></a>
+            </div>
+          </div>
+          <div class="info-card">
+            <h4><i class="fa-solid fa-circle-info"></i>О проекте</h4>
+            <p>Список адресов — официальное сообщение городского округа Енакиево. Сайт: https://heartwolfremain.github.io/enakievo-map/. Обновлено: 26 ноября 2026.</p>
+          </div>
+        </div>
+      </section>
+    </div>
   </aside>
-  <main id="map"></main>
+
+  <div class="map-fabs">
+    <button class="fab fab--primary" id="btnLocate" aria-label="Найти меня и ближайшие точки" title="Рядом"><i class="fa-solid fa-location-crosshairs"></i><span class="fab-label">Рядом</span></button>
+    <button class="fab" id="btnLayers" aria-label="Слои карты" title="Слои"><i class="fa-solid fa-layer-group"></i><span class="fab-label" id="layerLabel">Слой</span></button>
+    <div class="zoom-stack">
+      <button id="btnZoomIn" aria-label="Приблизить"><i class="fa-solid fa-plus"></i></button>
+      <button id="btnZoomOut" aria-label="Отдалить"><i class="fa-solid fa-minus"></i></button>
+    </div>
+  </div>
+
+  <div class="modal" id="layerModal" role="dialog" aria-modal="true" aria-label="Слои карты">
+    <div class="modal-card">
+      <div class="modal-head"><h3><i class="fa-solid fa-layer-group" style="color:var(--amber);margin-right:7px"></i>Слои карты</h3><button id="closeLayers" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="layer-list" id="layerList"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Фото">
+    <div class="lb-top"><span class="lb-count" id="lbCount"></span><button class="lb-close" id="lbClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Предыдущее"><i class="fa-solid fa-chevron-left"></i></button>
+      <img id="lbImg" alt="">
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Следующее"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="lb-cap"><b id="lbName"></b><span id="lbAddr"></span></div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-const points = [{"id": "exotika_metallurgov", "name": "Экзотика", "address": "пр. Металлургов, 27е", "settlement": "Енакиево", "lat": 48.217558, "lon": 38.206508, "district": "center", "photo": "exotika_metallurgov.jpg"}, {"id": "syrnoe_korolevstvo_metallurgov_27e", "name": "Сырное королевство", "address": "пр. Металлургов, 27е", "settlement": "Енакиево", "lat": 48.217585, "lon": 38.206558, "district": "center", "photo": "syrnoe_korolevstvo_metallurgov_27e.jpg"}, {"id": "yubileyniy_pervomayskaya_8", "name": "Юбилейный", "address": "ул. Первомайская, 8", "settlement": "Енакиево", "lat": 48.215046, "lon": 38.207113, "district": "center", "photo": "yubileyniy_pervomayskaya_8.jpg"}, {"id": "mir_vkusa_shcherbakova_131", "name": "Мир Вкуса", "address": "ул. Щербакова, 131", "settlement": "Енакиево", "lat": 48.221478, "lon": 38.209221, "district": "center", "photo": "mir_vkusa_shcherbakova_131.jpg"}, {"id": "izobilie_tiunova", "name": "Изобилие", "address": "ул. Тиунова, 64в", "settlement": "Енакиево", "lat": 48.214869, "lon": 38.212796, "district": "center", "photo": "izobilie_tiunova.jpg"}, {"id": "exotika_shcherbakova_92", "name": "Экзотика", "address": "ул. Щербакова, 92/1", "settlement": "Енакиево", "lat": 48.217282, "lon": 38.211008, "district": "center", "photo": ""}, {"id": "nautilus_sverdlova", "name": "Наутилус", "address": "ул. Свердлова, 82", "settlement": "Енакиево", "lat": 48.209189, "lon": 38.219012, "district": "center", "photo": "nautilus_sverdlova.jpg"}, {"id": "zoolux_shcherbakova_84", "name": "Зоолюкс", "address": "ул. Щербакова, 84А", "settlement": "Енакиево", "lat": 48.218249, "lon": 38.211017, "district": "center", "photo": ""}, {"id": "semeyniy_metallurgov_27a", "name": "Семейный", "address": "пр. Металлургов, 27а", "settlement": "Енакиево", "lat": 48.218363, "lon": 38.205205, "district": "center", "photo": "semeyniy_metallurgov_27a.jpg"}, {"id": "pechenyushka_metallurgov_27a", "name": "Печенюшка", "address": "пр. Металлургов, 27а", "settlement": "Енакиево", "lat": 48.21839, "lon": 38.20525, "district": "center", "photo": "pechenyushka_metallurgov_27a.jpg"}, {"id": "mir_vkusa_50let_23", "name": "Мир Вкуса", "address": "ул. 50 лет Октября, 23", "settlement": "Енакиево", "lat": 48.241428, "lon": 38.210802, "district": "center", "photo": ""}, {"id": "vash_magazin_burmistrova", "name": "Ваш магазин", "address": "пл. Бурмистрова, 4", "settlement": "Енакиево", "lat": 48.25074, "lon": 38.21144, "district": "center", "photo": "vash_magazin_burmistrova.jpg"}, {"id": "goryachiy_hleb_50let_11", "name": "Горячий хлеб", "address": "пр. 50 лет Октября, 11", "settlement": "Енакиево", "lat": 48.23643, "lon": 38.21241, "district": "center", "photo": ""}, {"id": "olesya_50let_66", "name": "Олеся", "address": "пр. 50 лет Октября, 66", "settlement": "Енакиево", "lat": 48.25017, "lon": 38.213021, "district": "center", "photo": "olesya_50let_66.jpg"}, {"id": "chelentano_lenina_12a", "name": "Челентано", "address": "пр. Ленина, 12а", "settlement": "Енакиево", "lat": 48.2175495, "lon": 38.2096963, "district": "center", "photo": "chelentano_lenina_12a.jpg"}, {"id": "rassvet_60let_70_37", "name": "Рассвет", "address": "ул. 60 лет СССР, 70/37", "settlement": "Енакиево", "lat": 48.214191, "lon": 38.202332, "district": "center", "photo": "rassvet_60let_70_37.jpg"}, {"id": "laim_60let_37d", "name": "Лайм", "address": "ул. 60 лет СССР, 37д", "settlement": "Енакиево", "lat": 48.211831, "lon": 38.20234, "district": "center", "photo": "laim_60let_37d.jpg"}, {"id": "sytyi_papa_60let_78a", "name": "Сытый папа", "address": "ул. 60 лет СССР, 78а", "settlement": "Енакиево", "lat": 48.216093, "lon": 38.202271, "district": "center", "photo": "sytyi_papa_60let_78a.jpg"}, {"id": "metallurg_metallurgov_31b", "name": "Металлург", "address": "пр. Металлургов, 31б", "settlement": "Енакиево", "lat": 48.21811, "lon": 38.20443, "district": "center", "photo": "metallurg_metallurgov_31b.jpg"}, {"id": "izobilie_menzhinskogo", "name": "Изобилие", "address": "ул. Менжинского, 55", "settlement": "Енакиево", "lat": 48.226845, "lon": 38.192773, "district": "vatutino", "photo": ""}, {"id": "lastochka_kommunisticheskaya_63", "name": "Ласточка", "address": "ул. Коммунистическая, 63а", "settlement": "Енакиево", "lat": 48.236826, "lon": 38.18122, "district": "vatutino", "photo": ""}, {"id": "kolos_lermontova", "name": "Колос", "address": "ул. Лермонтова, 113а", "settlement": "Енакиево", "lat": 48.22981, "lon": 38.186251, "district": "vatutino", "photo": ""}, {"id": "cheremushki_beregovogo_50a", "name": "Черемушки", "address": "пр. Берегового, 50а", "settlement": "Енакиево", "lat": 48.23634, "lon": 38.182936, "district": "vatutino", "photo": ""}, {"id": "nash_magazin_kommunisticheskaya_12", "name": "Наш магазин", "address": "ул. Коммунистическая, 12", "settlement": "Енакиево", "lat": 48.235199, "lon": 38.177142, "district": "vatutino", "photo": ""}, {"id": "zoolux_beregovogo_48a", "name": "Зоолюкс", "address": "пр. Берегового, 48а/2", "settlement": "Енакиево", "lat": 48.235565, "lon": 38.183224, "district": "vatutino", "photo": ""}, {"id": "batiskaf_mezhdlauka", "name": "Батискаф", "address": "ул. Межлаука, 17а", "settlement": "Енакиево", "lat": 48.263926, "lon": 38.209185, "district": "filtr", "photo": "batiskaf_mezhdlauka.jpg"}, {"id": "vash_magazin_vilyamsa_42", "name": "Ваш магазин", "address": "ул. Вильямса, 42", "settlement": "Енакиево", "lat": 48.263452, "lon": 38.208897, "district": "filtr", "photo": "vash_magazin_vilyamsa_42.jpg"}, {"id": "lastochka_gornyakov_10", "name": "Ласточка", "address": "пр. Горняков, 10", "settlement": "Енакиево", "lat": 48.24961, "lon": 38.21216, "district": "center", "photo": "lastochka_gornyakov_10.jpg"}, {"id": "savelyevskiy_mayakovskogo", "name": "Савельевский", "address": "ул. Маяковского, 11а", "settlement": "Енакиево", "lat": 48.197113, "lon": 38.171599, "district": "center", "photo": ""}, {"id": "mini_market_karlo_osipenko", "name": "Мини маркет Карло", "address": "ул. Осипенко, 10а", "settlement": "Карло-Марксово", "lat": 48.276676, "lon": 38.134679, "district": "village", "photo": ""}, {"id": "paradiz_korsun", "name": "Парадиз", "address": "ул. Вокзальная, 20", "settlement": "Корсунь", "lat": 48.195413, "lon": 38.105151, "district": "village", "photo": ""}, {"id": "olkhovatskaya_lenina_85a", "name": "Магазин", "address": "ул. Ленина, 85а", "settlement": "Ольховатка", "lat": 48.240492, "lon": 38.391579, "district": "village", "photo": ""}, {"id": "karlo_magistralnaya_16", "name": "Магазин", "address": "ул. Магистральная, 16", "settlement": "Карло-Марксово", "lat": 48.271572, "lon": 38.145827, "district": "village", "photo": ""}, {"id": "produkty_yunokommunarovsk_rakhmaninova", "name": "Продукты", "address": "ул. Рахманинова, 11", "settlement": "Юнокоммунаровск", "lat": 48.220332, "lon": 38.267872, "district": "satellite", "photo": "produkty_yunokommunarovsk_rakhmaninova.jpg"}, {"id": "lion_yunokommunarovsk_ilicha", "name": "Лион", "address": "ул. Ильича, 17", "settlement": "Юнокоммунаровск", "lat": 48.222967, "lon": 38.266497, "district": "satellite", "photo": "lion_yunokommunarovsk_ilicha.jpg"}, {"id": "uglegorsk_krasnaya_51a", "name": "Магазин", "address": "ул. Красная, 51а", "settlement": "Углегорск", "lat": 48.317477, "lon": 38.278804, "district": "satellite", "photo": ""}, {"id": "kristina_uglegorsk_nekrasova", "name": "Кристина", "address": "ул. Некрасова, 22", "settlement": "Углегорск", "lat": 48.311119, "lon": 38.260685, "district": "satellite", "photo": ""}];
-const colors = {"center": "#FFB84D", "vatutino": "#4DA3FF", "filtr": "#B07CFF", "village": "#57D68D", "satellite": "#FF7A7A"};
-const names = {"center": "Центр и юг", "vatutino": "Ватутино", "filtr": "Фильтровальная", "village": "Посёлки", "satellite": "Города-спутники"};
+const POINTS = [{"id": "exotika_metallurgov", "name": "Экзотика", "address": "пр. Металлургов, 27е", "settlement": "Енакиево", "lat": 48.217558, "lon": 38.206508, "district": "center", "photo": "exotika_metallurgov.jpg"}, {"id": "syrnoe_korolevstvo_metallurgov_27e", "name": "Сырное королевство", "address": "пр. Металлургов, 27е", "settlement": "Енакиево", "lat": 48.217585, "lon": 38.206558, "district": "center", "photo": "syrnoe_korolevstvo_metallurgov_27e.jpg"}, {"id": "yubileyniy_pervomayskaya_8", "name": "Юбилейный", "address": "ул. Первомайская, 8", "settlement": "Енакиево", "lat": 48.215046, "lon": 38.207113, "district": "center", "photo": "yubileyniy_pervomayskaya_8.jpg"}, {"id": "mir_vkusa_shcherbakova_131", "name": "Мир Вкуса", "address": "ул. Щербакова, 131", "settlement": "Енакиево", "lat": 48.221478, "lon": 38.209221, "district": "center", "photo": "mir_vkusa_shcherbakova_131.jpg"}, {"id": "izobilie_tiunova", "name": "Изобилие", "address": "ул. Тиунова, 64в", "settlement": "Енакиево", "lat": 48.214869, "lon": 38.212796, "district": "center", "photo": "izobilie_tiunova.jpg"}, {"id": "exotika_shcherbakova_92", "name": "Экзотика", "address": "ул. Щербакова, 92/1", "settlement": "Енакиево", "lat": 48.217282, "lon": 38.211008, "district": "center", "photo": ""}, {"id": "nautilus_sverdlova", "name": "Наутилус", "address": "ул. Свердлова, 82", "settlement": "Енакиево", "lat": 48.209189, "lon": 38.219012, "district": "center", "photo": "nautilus_sverdlova.jpg"}, {"id": "zoolux_shcherbakova_84", "name": "Зоолюкс", "address": "ул. Щербакова, 84А", "settlement": "Енакиево", "lat": 48.218249, "lon": 38.211017, "district": "center", "photo": ""}, {"id": "semeyniy_metallurgov_27a", "name": "Семейный", "address": "пр. Металлургов, 27а", "settlement": "Енакиево", "lat": 48.218363, "lon": 38.205205, "district": "center", "photo": "semeyniy_metallurgov_27a.jpg"}, {"id": "pechenyushka_metallurgov_27a", "name": "Печенюшка", "address": "пр. Металлургов, 27а", "settlement": "Енакиево", "lat": 48.21839, "lon": 38.20525, "district": "center", "photo": "pechenyushka_metallurgov_27a.jpg"}, {"id": "mir_vkusa_50let_23", "name": "Мир Вкуса", "address": "ул. 50 лет Октября, 23", "settlement": "Енакиево", "lat": 48.241428, "lon": 38.210802, "district": "center", "photo": ""}, {"id": "vash_magazin_burmistrova", "name": "Ваш магазин", "address": "пл. Бурмистрова, 4", "settlement": "Енакиево", "lat": 48.25074, "lon": 38.21144, "district": "center", "photo": "vash_magazin_burmistrova.jpg"}, {"id": "goryachiy_hleb_50let_11", "name": "Горячий хлеб", "address": "пр. 50 лет Октября, 11", "settlement": "Енакиево", "lat": 48.23643, "lon": 38.21241, "district": "center", "photo": ""}, {"id": "olesya_50let_66", "name": "Олеся", "address": "пр. 50 лет Октября, 66", "settlement": "Енакиево", "lat": 48.25017, "lon": 38.213021, "district": "center", "photo": "olesya_50let_66.jpg"}, {"id": "chelentano_lenina_12a", "name": "Челентано", "address": "пр. Ленина, 12а", "settlement": "Енакиево", "lat": 48.2175495, "lon": 38.2096963, "district": "center", "photo": "chelentano_lenina_12a.jpg"}, {"id": "rassvet_60let_70_37", "name": "Рассвет", "address": "ул. 60 лет СССР, 70/37", "settlement": "Енакиево", "lat": 48.214191, "lon": 38.202332, "district": "center", "photo": "rassvet_60let_70_37.jpg"}, {"id": "laim_60let_37d", "name": "Лайм", "address": "ул. 60 лет СССР, 37д", "settlement": "Енакиево", "lat": 48.211831, "lon": 38.20234, "district": "center", "photo": "laim_60let_37d.jpg"}, {"id": "sytyi_papa_60let_78a", "name": "Сытый папа", "address": "ул. 60 лет СССР, 78а", "settlement": "Енакиево", "lat": 48.216093, "lon": 38.202271, "district": "center", "photo": "sytyi_papa_60let_78a.jpg"}, {"id": "metallurg_metallurgov_31b", "name": "Металлург", "address": "пр. Металлургов, 31б", "settlement": "Енакиево", "lat": 48.21811, "lon": 38.20443, "district": "center", "photo": "metallurg_metallurgov_31b.jpg"}, {"id": "izobilie_menzhinskogo", "name": "Изобилие", "address": "ул. Менжинского, 55", "settlement": "Енакиево", "lat": 48.226845, "lon": 38.192773, "district": "vatutino", "photo": ""}, {"id": "lastochka_kommunisticheskaya_63", "name": "Ласточка", "address": "ул. Коммунистическая, 63а", "settlement": "Енакиево", "lat": 48.236826, "lon": 38.18122, "district": "vatutino", "photo": ""}, {"id": "kolos_lermontova", "name": "Колос", "address": "ул. Лермонтова, 113а", "settlement": "Енакиево", "lat": 48.22981, "lon": 38.186251, "district": "vatutino", "photo": ""}, {"id": "cheremushki_beregovogo_50a", "name": "Черемушки", "address": "пр. Берегового, 50а", "settlement": "Енакиево", "lat": 48.23634, "lon": 38.182936, "district": "vatutino", "photo": ""}, {"id": "nash_magazin_kommunisticheskaya_12", "name": "Наш магазин", "address": "ул. Коммунистическая, 12", "settlement": "Енакиево", "lat": 48.235199, "lon": 38.177142, "district": "vatutino", "photo": ""}, {"id": "zoolux_beregovogo_48a", "name": "Зоолюкс", "address": "пр. Берегового, 48а/2", "settlement": "Енакиево", "lat": 48.235565, "lon": 38.183224, "district": "vatutino", "photo": ""}, {"id": "batiskaf_mezhdlauka", "name": "Батискаф", "address": "ул. Межлаука, 17а", "settlement": "Енакиево", "lat": 48.263926, "lon": 38.209185, "district": "filtr", "photo": "batiskaf_mezhdlauka.jpg"}, {"id": "vash_magazin_vilyamsa_42", "name": "Ваш магазин", "address": "ул. Вильямса, 42", "settlement": "Енакиево", "lat": 48.263452, "lon": 38.208897, "district": "filtr", "photo": "vash_magazin_vilyamsa_42.jpg"}, {"id": "lastochka_gornyakov_10", "name": "Ласточка", "address": "пр. Горняков, 10", "settlement": "Енакиево", "lat": 48.24961, "lon": 38.21216, "district": "center", "photo": "lastochka_gornyakov_10.jpg"}, {"id": "savelyevskiy_mayakovskogo", "name": "Савельевский", "address": "ул. Маяковского, 11а", "settlement": "Енакиево", "lat": 48.197113, "lon": 38.171599, "district": "center", "photo": ""}, {"id": "mini_market_karlo_osipenko", "name": "Мини маркет Карло", "address": "ул. Осипенко, 10а", "settlement": "Карло-Марксово", "lat": 48.276676, "lon": 38.134679, "district": "village", "photo": ""}, {"id": "paradiz_korsun", "name": "Парадиз", "address": "ул. Вокзальная, 20", "settlement": "Корсунь", "lat": 48.195413, "lon": 38.105151, "district": "village", "photo": ""}, {"id": "olkhovatskaya_lenina_85a", "name": "Магазин", "address": "ул. Ленина, 85а", "settlement": "Ольховатка", "lat": 48.240492, "lon": 38.391579, "district": "village", "photo": ""}, {"id": "karlo_magistralnaya_16", "name": "Магазин", "address": "ул. Магистральная, 16", "settlement": "Карло-Марксово", "lat": 48.271572, "lon": 38.145827, "district": "village", "photo": ""}, {"id": "produkty_yunokommunarovsk_rakhmaninova", "name": "Продукты", "address": "ул. Рахманинова, 11", "settlement": "Юнокоммунаровск", "lat": 48.220332, "lon": 38.267872, "district": "satellite", "photo": "produkty_yunokommunarovsk_rakhmaninova.jpg"}, {"id": "lion_yunokommunarovsk_ilicha", "name": "Лион", "address": "ул. Ильича, 17", "settlement": "Юнокоммунаровск", "lat": 48.222967, "lon": 38.266497, "district": "satellite", "photo": "lion_yunokommunarovsk_ilicha.jpg"}, {"id": "uglegorsk_krasnaya_51a", "name": "Магазин", "address": "ул. Красная, 51а", "settlement": "Углегорск", "lat": 48.317477, "lon": 38.278804, "district": "satellite", "photo": ""}, {"id": "kristina_uglegorsk_nekrasova", "name": "Кристина", "address": "ул. Некрасова, 22", "settlement": "Углегорск", "lat": 48.311119, "lon": 38.260685, "district": "satellite", "photo": ""}];
 const PHOTO_PREFIX = 'maps/photos/';
-const map = L.map('map', {zoomControl:false}).setView([48.235,38.205], 11);
-L.control.zoom({position:'bottomright'}).addTo(map);
-const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(map);
-const carto = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  subdomains: 'abcd',
-  maxZoom: 20,
-  attribution: '&copy; OpenStreetMap &copy; <a href="https://carto.com/attributions">CARTO</a>'
-});
-L.control.layers({'OSM': osm, 'CARTO (fallback)': carto}, {}, {position:'topright'}).addTo(map);
-L.control.scale({metric:true, imperial:false, position:'bottomleft'}).addTo(map);
-const cluster = L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:44, spiderfyOnMaxZoom:true});
-const markers = {};
-function popup(p) {
-  const photo = p.photo ? `<a href="${PHOTO_PREFIX}${p.photo}" target="_blank" rel="noopener"><img class="ph" src="${PHOTO_PREFIX}${p.photo}" alt="${p.name}" loading="lazy"></a>` : '';
-  return `${photo}<b>${p.name}</b><br>${p.address}<br><span style="color:#9aa4b2">${p.settlement}</span><br><br>
-  <a href="https://yandex.ru/maps/?pt=${p.lon},${p.lat}&z=17" target="_blank" rel="noopener">Яндекс.Карты</a> ·
-  <a href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=17/${p.lat}/${p.lon}" target="_blank" rel="noopener">OSM</a> ·
-  <a href="https://www.google.com/maps?q=${p.lat},${p.lon}" target="_blank" rel="noopener">Google</a>`;
+const APP_URL = 'https://github.com/HeartWolfRemain/enakievo-map/releases/latest';
+const PAGES_URL = 'https://heartwolfremain.github.io/enakievo-map/';
+
+const COLORS = {center:'#FFB84D', vatutino:'#4DA3FF', filtr:'#B07CFF', village:'#57D68D', satellite:'#FF7A7A'};
+const DISTRICTS = {
+  center:{name:'Центр и юг', icon:'fa-city'},
+  vatutino:{name:'Ватутино', icon:'fa-building'},
+  filtr:{name:'Фильтровальная', icon:'fa-industry'},
+  village:{name:'Посёлки', icon:'fa-tree'},
+  satellite:{name:'Города-спутники', icon:'fa-train-subway'}
+};
+const state = {query:'', district:'all', photoOnly:false, sort:'default', userPos:null, activeId:null, tab:'points', layer:localStorage.getItem('enakievo-layer')||'osm'};
+const photos = POINTS.filter(p=>p.photo);
+
+/* ---------- map ---------- */
+const map = L.map('map', {zoomControl:false, attributionControl:false, preferCanvas:false}).setView([48.235,38.205], 11);
+L.control.scale({metric:true, imperial:false, position:'bottomleft', maxWidth:110}).addTo(map);
+L.control.attribution({position:'bottomright', prefix:false}).addTo(map);
+
+const LAYERS = {
+  osm:{label:'OSM', name:'OpenStreetMap', icon:'fa-map', desc:'Классическая карта улиц', url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
+  hot:{label:'Подробная', name:'HOT', icon:'fa-earth-europe', desc:'Подробная гуманитарная карта OSM', url:'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', subdomains:'abc', maxZoom:20, attribution:'&copy; OpenStreetMap contributors · style by <a href="https://www.hotosm.org/" target="_blank" rel="noopener">HOT</a> · tiles by OSM France'},
+  topo:{label:'Рельеф', name:'OpenTopoMap', icon:'fa-mountain-sun', desc:'Рельеф, высоты и тропы', url:'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', subdomains:'abc', maxZoom:17, attribution:'Map data &copy; OpenStreetMap contributors, SRTM · style &copy; <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)'},
+  sat:{label:'Спутник', name:'Спутник', icon:'fa-satellite', desc:'Спутниковые снимки Esri', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', maxZoom:19, attribution:'Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics'},
+  hybrid:{label:'Гибрид', name:'Гибрид', icon:'fa-layer-group', desc:'Спутник + подписи и границы', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', maxZoom:19, attribution:'Tiles &copy; Esri · labels &copy; Esri'}
+};
+const LABELS_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+let baseLayer = null, labelsLayer = null;
+let layerReady=false;
+function setLayer(key){
+  if(!LAYERS[key]) key='osm';
+  if(baseLayer) map.removeLayer(baseLayer);
+  if(labelsLayer){ map.removeLayer(labelsLayer); labelsLayer=null; }
+  const cfg = LAYERS[key];
+  baseLayer = L.tileLayer(cfg.url, {maxZoom:cfg.maxZoom, maxNativeZoom:cfg.maxZoom, subdomains:cfg.subdomains||'abc', attribution:cfg.attribution}).addTo(map);
+  if(key==='hybrid'){
+    labelsLayer = L.tileLayer(LABELS_URL, {maxZoom:19, maxNativeZoom:19, opacity:1, attribution:'Labels &copy; Esri'}).addTo(map);
+  }
+  state.layer = key;
+  localStorage.setItem('enakievo-layer', key);
+  document.getElementById('layerLabel').textContent = cfg.label;
+  document.querySelectorAll('.layer-option').forEach(b=>b.classList.toggle('active', b.dataset.layer===key));
+  if(layerReady) showToast(`Слой: ${cfg.name}`, 'fa-layer-group');
+  layerReady = true;
 }
-function icon(p) {
-  const c = colors[p.district] || '#ffb84d';
-  return L.divIcon({className:'', html:`<div class="pin" style="--c:${c}"><span>⚡</span></div>`, iconSize:[30,40], iconAnchor:[15,36], popupAnchor:[0,-32]});
+function renderLayerList(){
+  const box = document.getElementById('layerList');
+  box.innerHTML = Object.entries(LAYERS).map(([key,l])=>`
+    <button class="layer-option ${key===state.layer?'active':''}" data-layer="${key}">
+      <span class="layer-icon"><i class="fa-solid ${l.icon}"></i></span>
+      <span class="layer-text"><b>${l.name}</b><span>${l.desc}</span></span>
+      <i class="fa-solid fa-check layer-check"></i>
+    </button>`).join('');
+  box.querySelectorAll('.layer-option').forEach(b=>b.onclick=()=>{ setLayer(b.dataset.layer); closeLayerModal(); });
 }
-function addMarker(p) {
-  const m = L.marker([p.lat,p.lon], {icon:icon(p)}).bindPopup(popup(p));
-  m._p = p; markers[p.id]=m; cluster.addLayer(m);
-}
-points.forEach(addMarker);
+renderLayerList();
+setLayer(state.layer);
+
+/* ---------- markers ---------- */
+const cluster = L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:48, spiderfyOnMaxZoom:true, disableClusteringAtZoom:17, iconCreateFunction:(c)=>L.divIcon({html:`<div class="cluster-icon"><span>${c.getChildCount()}</span></div>`, className:'', iconSize:[46,46]})});
 map.addLayer(cluster);
-map.fitBounds(cluster.getBounds(), {padding:[30,30]});
-const list = document.getElementById('list');
-const filters = document.getElementById('filters');
-let active = 'all';
-let photoOnly = false;
-function render() {
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  list.innerHTML = '';
-  const visible = points.filter(p => (active==='all'||p.district===active) && (!photoOnly || p.photo) && (!q || (p.name+' '+p.address+' '+p.settlement).toLowerCase().includes(q)));
-  visible.forEach((p,i) => {
-    const el = document.createElement('div'); el.className='item';
-    const thumb = p.photo ? `<img class="thumb" src="${PHOTO_PREFIX}${p.photo}" alt="${p.name}" loading="lazy">` : '';
-    el.innerHTML = `<div class="dot" style="background:${colors[p.district]}"></div><div class="txt"><b>${p.name}</b><div class="addr">${p.address}</div><div class="settle">${p.settlement} · ${names[p.district]||''}${p.photo?' · фото':''}</div></div>${thumb}`;
-    el.onclick = () => { map.flyTo([p.lat,p.lon], 17, {duration:0.8}); markers[p.id].openPopup(); };
-    list.appendChild(el);
-  });
-  if (!visible.length) list.innerHTML = '<div style="color:#9aa4b2;padding:14px">Ничего не найдено</div>';
+const markers = {};
+const bounds = L.latLngBounds(POINTS.map(p=>[p.lat,p.lon]));
+
+function pinIcon(p, active=false){
+  const color = COLORS[p.district]||COLORS.center;
+  return L.divIcon({className:'pin-wrap', html:`<div class="pin ${p.photo?'pin--photo':''} ${active?'pin--active':''}" style="--c:${color}"><i class="fa-solid fa-bolt"></i></div>`, iconSize:[38,46], iconAnchor:[19,42], popupAnchor:[0,-38]});
 }
-function buildFilters() {
-  const all = document.createElement('button'); all.className='chip active'; all.textContent='Все'; all.onclick=()=>{active='all';photoOnly=false;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));all.classList.add('active');render();}; filters.appendChild(all);
-  Object.keys(names).forEach(k => {
-    const b=document.createElement('button'); b.className='chip'; b.textContent=names[k]; b.onclick=()=>{active=k;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');render();}; filters.appendChild(b);
-  });
-  const ph=document.createElement('button'); ph.className='chip photo'; ph.textContent='📷 С фото'; ph.onclick=()=>{photoOnly=!photoOnly;ph.classList.toggle('active',photoOnly);render();}; filters.appendChild(ph);
+function refreshPins(){
+  POINTS.forEach(p=>{ const m=markers[p.id]; if(m) m.setIcon(pinIcon(p, p.id===state.activeId)); });
 }
-buildFilters(); render();
-document.getElementById('q').addEventListener('input', render);
-const legend=document.getElementById('legend');
-Object.keys(names).forEach(k=>{const s=document.createElement('span');s.innerHTML=`<i style="background:${colors[k]}"></i>${names[k]}`;legend.appendChild(s);});
+function popupHtml(p){
+  const dist = state.userPos ? `<span class="badge"><i class="fa-solid fa-person-walking"></i>${fmtDistance(haversine(state.userPos,p))}</span>` : '';
+  return `${p.photo?`<a href="${PHOTO_PREFIX}${p.photo}" data-photo="${photos.findIndex(x=>x.id===p.id)}" class="popup-photo-link"><img class="popup-photo" src="${PHOTO_PREFIX}${p.photo}" alt="${esc(p.name)} — пункт зарядки" loading="lazy"></a>`:''}
+    <div class="popup-title"><span class="dot" style="background:${COLORS[p.district]||COLORS.center}"></span>${esc(p.name)}</div>
+    <div class="popup-addr"><i class="fa-solid fa-location-dot" style="opacity:.55;margin-right:4px"></i>${esc(p.address)}<br><span style="opacity:.62">${esc(p.settlement)} · ${DISTRICTS[p.district]?.name||''}</span></div>
+    <div class="popup-meta">${p.photo?'<span class="badge badge--photo"><i class="fa-solid fa-camera"></i>фото</span>':''}${dist}</div>
+    <div class="popup-actions">
+      <a class="popup-btn popup-btn--main" href="${routeUrl(p)}" target="_blank" rel="noopener"><i class="fa-solid fa-route"></i>Маршрут</a>
+      <button class="popup-btn" data-share="${p.id}"><i class="fa-solid fa-share-nodes"></i></button>
+      <a class="popup-btn" href="${geoUrl(p)}"><i class="fa-solid fa-mobile-screen"></i></a>
+    </div>`;
+}
+POINTS.forEach(p=>{
+  const m = L.marker([p.lat,p.lon], {icon:pinIcon(p), title:`${p.name} — ${p.address}`, riseOnHover:true});
+  const mobilePad = window.matchMedia('(max-width:860px)').matches ? 430 : 24;
+  m.bindPopup(()=>popupHtml(p), {maxWidth:300, minWidth:272, autoPanPaddingTopLeft:L.point(20,96), autoPanPaddingBottomRight:L.point(20,mobilePad), className:'point-popup'});
+  m.on('click', ()=>selectPoint(p, false));
+  m.on('popupopen', ()=>selectPoint(p, false));
+  markers[p.id]=m; cluster.addLayer(m);
+});
+
+/* ---------- selection / focus ---------- */
+function selectPoint(p, fly=true){
+  state.activeId = p.id;
+  refreshPins();
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('active', c.dataset.id===p.id));
+  const marker = markers[p.id];
+  if(fly && marker){
+    const parent = cluster.getVisibleParent(marker);
+    if(parent && parent !== marker){
+      cluster.zoomToShowLayer(marker, ()=>{ refreshPins(); marker.openPopup(); });
+    } else {
+      map.flyTo([p.lat,p.lon], Math.max(map.getZoom(),16), {duration:.7});
+      marker.openPopup();
+    }
+  }
+  const card = document.querySelector(`.card[data-id="${p.id}"]`);
+  const listBox = document.getElementById('list');
+  if(card && listBox){
+    const cb = card.getBoundingClientRect(), lb = listBox.getBoundingClientRect();
+    if(cb.top < lb.top || cb.bottom > lb.bottom) listBox.scrollTop += cb.top - lb.top - 10;
+  }
+}
+function clearSelection(){
+  state.activeId=null;
+  refreshPins();
+  document.querySelectorAll('.card.active').forEach(c=>c.classList.remove('active'));
+}
+
+/* ---------- list / filters ---------- */
+function filteredPoints(){
+  const q=state.query.trim().toLowerCase();
+  let arr=POINTS.filter(p=>{
+    if(state.district!=='all' && p.district!==state.district) return false;
+    if(state.photoOnly && !p.photo) return false;
+    if(q && !(`${p.name} ${p.address} ${p.settlement}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if(state.sort==='distance' && state.userPos) arr.sort((a,b)=>haversine(state.userPos,a)-haversine(state.userPos,b));
+  return arr;
+}
+function renderChips(){
+  const counts={all:POINTS.length};
+  Object.keys(DISTRICTS).forEach(k=>counts[k]=POINTS.filter(p=>p.district===k).length);
+  const chips=[{key:'all',label:'Все',icon:'fa-border-all',count:counts.all},...Object.entries(DISTRICTS).map(([k,d])=>({key:k,label:d.name,icon:d.icon,count:counts[k]}))];
+  const box=document.getElementById('chips');
+  box.innerHTML=chips.map(c=>`<button class="chip ${state.district===c.key?'active':''}" data-district="${c.key}"><i class="fa-solid ${c.icon}"></i>${c.label}<span style="opacity:.55;font-size:10px">${c.count}</span></button>`).join('')+
+    `<button class="chip chip--photo ${state.photoOnly?'active':''}" data-photo-filter><i class="fa-solid fa-camera"></i>С фото<span style="opacity:.55;font-size:10px">${photos.length}</span></button>`;
+  box.querySelectorAll('[data-district]').forEach(b=>b.onclick=()=>{state.district=b.dataset.district;renderChips();renderList();});
+  box.querySelector('[data-photo-filter]').onclick=()=>{state.photoOnly=!state.photoOnly;renderChips();renderList();};
+}
+function renderList(){
+  const arr=filteredPoints();
+  const box=document.getElementById('list');
+  document.getElementById('resultCount').textContent = arr.length===POINTS.length ? `${arr.length} точек` : `Найдено: ${arr.length}`;
+  if(!arr.length){
+    box.innerHTML=`<div class="empty"><i class="fa-solid fa-magnifying-glass"></i>Ничего не найдено.<br>Попробуйте другую улицу или снимите фильтры.</div>`;
+    return;
+  }
+  box.innerHTML=arr.map((p,i)=>{
+    const dist=state.userPos?`<span class="distance show"><i class="fa-solid fa-person-walking"></i>${fmtDistance(haversine(state.userPos,p))}</span>`:'<span class="distance"></span>';
+    return `<article class="card ${state.activeId===p.id?'active':''}" data-id="${p.id}" style="animation-delay:${Math.min(i*22,280)}ms" tabindex="0" role="button" aria-label="${esc(p.name)}, ${esc(p.address)}">
+      ${p.photo?`<div class="card-photo"><img src="${PHOTO_PREFIX}${p.photo}" alt="" loading="lazy"><span class="cam"><i class="fa-solid fa-camera"></i></span></div>`:'<div class="card-photo card-photo--empty"><i class="fa-solid fa-store"></i></div>'}
+      <div class="card-main">
+        <div class="card-title"><h3>${esc(p.name)}</h3><span class="dot" style="background:${COLORS[p.district]||COLORS.center}"></span></div>
+        <p class="addr"><i class="fa-solid fa-location-dot"></i>${esc(p.address)}</p>
+        <p class="settle">${esc(p.settlement)} · ${DISTRICTS[p.district]?.name||''}</p>
+        <div class="card-bottom">${dist}<button class="mini-route" data-route="${p.id}"><i class="fa-solid fa-route"></i>Маршрут</button></div>
+      </div>
+    </article>`;
+  }).join('');
+  box.querySelectorAll('.card').forEach(card=>{
+    const p=POINTS.find(x=>x.id===card.dataset.id);
+    card.onclick=(e)=>{ if(e.target.closest('[data-route]')) return; selectPoint(p); if(window.matchMedia('(max-width:860px)').matches) setSheet('peek'); };
+    card.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectPoint(p); } };
+  });
+  box.querySelectorAll('[data-route]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();openRoute(POINTS.find(x=>x.id===b.dataset.route));});
+  document.getElementById('sortBtn').classList.toggle('active', state.sort==='distance');
+}
+function renderPhotos(){
+  document.getElementById('photoGrid').innerHTML=photos.map((p,i)=>`<button class="photo-tile" data-photo="${i}" style="animation-delay:${Math.min(i*28,300)}ms" aria-label="${esc(p.name)} — фото">
+    <img src="${PHOTO_PREFIX}${p.photo}" alt="${esc(p.name)} — пункт зарядки" loading="lazy">
+    <span class="photo-zoom"><i class="fa-solid fa-expand"></i></span>
+    <span class="photo-cap"><b>${esc(p.name)}</b><span>${esc(p.address)}</span></span>
+  </button>`).join('');
+  document.querySelectorAll('.photo-tile').forEach(b=>b.onclick=()=>openLightbox(Number(b.dataset.photo)));
+}
+
+/* ---------- tabs / sheet ---------- */
+function setTab(name){
+  state.tab=name;
+  document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on)});
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.dataset.view===name));
+  if(name!=='points' && window.matchMedia('(max-width:860px)').matches && panel.classList.contains('sheet--peek')) setSheet('half');
+}
+let lastSheet='half';
+function setSheet(name){
+  if(!window.matchMedia('(max-width:860px)').matches) return;
+  panel.classList.remove('sheet--peek','sheet--half','sheet--full');
+  panel.classList.add('sheet--'+name);
+  lastSheet=name;
+  panel.style.height='';
+  panel.scrollTop=0;
+  requestAnimationFrame(updateSheetOffset);
+}
+function updateSheetOffset(){
+  const h=window.matchMedia('(max-width:860px)').matches ? panel.getBoundingClientRect().height : 0;
+  document.documentElement.style.setProperty('--sheet-h', Math.round(h)+'px');
+}
+function toggleSheet(){ setSheet(panel.classList.contains('sheet--peek')?'half':(panel.classList.contains('sheet--full')?'peek':'full')); }
+
+/* ---------- geolocation ---------- */
+function haversine(a,p){
+  const R=6371000, dLat=(p.lat-a.lat)*Math.PI/180, dLon=(p.lon-a.lon)*Math.PI/180;
+  const la1=a.lat*Math.PI/180, la2=p.lat*Math.PI/180;
+  const h=Math.sin(dLat/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function fmtDistance(m){ return m<1000?`${Math.round(m/10)*10} м`:`${(m/1000).toFixed(1)} км`; }
+let userMarker=null;
+function locate(sortAfter){
+  if(!navigator.geolocation){ showToast('Геолокация не поддерживается','fa-triangle-exclamation'); return; }
+  const btn=document.getElementById('btnLocate'); btn.classList.add('loading');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    btn.classList.remove('loading');
+    state.userPos={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    if(userMarker) map.removeLayer(userMarker);
+    userMarker=L.marker([state.userPos.lat,state.userPos.lon],{icon:L.divIcon({className:'pin-wrap',html:'<div class="user-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:2000,interactive:false}).addTo(map);
+    if(sortAfter){
+      state.sort='distance'; renderList(); renderChips();
+      const near=filteredPoints()[0];
+      if(near){ selectPoint(near); showToast(`Ближайшая: ${near.name} · ${fmtDistance(haversine(state.userPos,near))}`,'fa-location-dot'); }
+    } else {
+      map.flyTo([state.userPos.lat,state.userPos.lon],15,{duration:.8});
+      showToast('Вы на карте','fa-location-crosshairs');
+    }
+    renderList();
+  },err=>{
+    btn.classList.remove('loading');
+    showToast(err.code===1?'Разрешите доступ к геолокации':'Не удалось определить местоположение','fa-triangle-exclamation');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+
+/* ---------- routes / share ---------- */
+function routeUrl(p){ return `https://yandex.ru/maps/?rtext=~${p.lat},${p.lon}&rtt=auto`; }
+function geoUrl(p){ return `geo:${p.lat},${p.lon}?q=${p.lat},${p.lon}(${encodeURIComponent(p.name+', '+p.address)})`; }
+function openRoute(p){ window.open(routeUrl(p),'_blank','noopener'); }
+async function sharePoint(p){
+  const url=`${PAGES_URL}?point=${encodeURIComponent(p.id)}`;
+  const text=`${p.name} — ${p.address}, ${p.settlement}. Где зарядить телефон в Енакиево:`;
+  try{ if(navigator.share){ await navigator.share({title:p.name,text,url}); } else { await navigator.clipboard.writeText(`${text} ${url}`); showToast('Ссылка скопирована','fa-check'); } }catch(e){}
+}
+async function shareSite(){
+  const text='Енакиево — карта точек, где можно зарядить телефон при отключении света';
+  try{ if(navigator.share){ await navigator.share({title:'Енакиево — зарядка телефонов',text,url:PAGES_URL}); } else { await navigator.clipboard.writeText(`${text}: ${PAGES_URL}`); showToast('Ссылка скопирована','fa-check'); } }catch(e){}
+}
+
+/* ---------- lightbox ---------- */
+let lbIndex=0;
+function openLightbox(i){
+  lbIndex=(i+photos.length)%photos.length;
+  const p=photos[lbIndex];
+  document.getElementById('lbImg').src=PHOTO_PREFIX+p.photo;
+  document.getElementById('lbImg').alt=`${p.name} — ${p.address}`;
+  document.getElementById('lbName').textContent=p.name;
+  document.getElementById('lbAddr').textContent=`${p.address} · ${p.settlement}`;
+  document.getElementById('lbCount').textContent=`${lbIndex+1} / ${photos.length}`;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow=''; }
+function stepLightbox(d){ openLightbox(lbIndex+d); }
+
+/* ---------- misc ---------- */
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+let toastTimer=null;
+function showToast(msg,icon='fa-circle-check'){
+  const el=document.getElementById('toast');
+  el.innerHTML=`<i class="fa-solid ${icon}"></i>${esc(msg)}`;
+  el.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+function openLayerModal(){ document.getElementById('layerModal').classList.add('open'); }
+function closeLayerModal(){ document.getElementById('layerModal').classList.remove('open'); }
+
+/* ---------- events ---------- */
+const panel=document.getElementById('panel');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
+document.getElementById('btnLocate').onclick=()=>locate(true);
+document.getElementById('btnLayers').onclick=openLayerModal;
+document.getElementById('closeLayers').onclick=closeLayerModal;
+document.getElementById('layerModal').onclick=e=>{if(e.target.id==='layerModal')closeLayerModal()};
+document.getElementById('btnZoomIn').onclick=()=>map.zoomIn();
+document.getElementById('btnZoomOut').onclick=()=>map.zoomOut();
+document.getElementById('btnShare').onclick=shareSite;
+document.getElementById('btnMobileShare').onclick=shareSite;
+document.getElementById('btnMobileLayers').onclick=openLayerModal;
+document.getElementById('btnMobileSearch').onclick=()=>{setSheet('full');setTab('points');setTimeout(()=>document.getElementById('search').focus(),280)};
+document.getElementById('sheetGrab').onclick=toggleSheet;
+document.getElementById('search').oninput=e=>{state.query=e.target.value;document.getElementById('clearSearch').classList.toggle('show',!!state.query);renderList()};
+document.getElementById('clearSearch').onclick=()=>{const s=document.getElementById('search');s.value='';state.query='';document.getElementById('clearSearch').classList.remove('show');renderList();s.focus()};
+document.getElementById('sortBtn').onclick=()=>{ if(!state.userPos){ locate(true); } else { state.sort=state.sort==='distance'?'default':'distance'; renderList(); } };
+document.getElementById('lbClose').onclick=closeLightbox;
+document.getElementById('lbPrev').onclick=()=>stepLightbox(-1);
+document.getElementById('lbNext').onclick=()=>stepLightbox(1);
+document.getElementById('lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()};
+document.addEventListener('keydown',e=>{
+  if(e.key==='/' && document.activeElement.tagName!=='INPUT'){e.preventDefault();setSheet('full');setTab('points');document.getElementById('search').focus()}
+  if(e.key==='Escape'){closeLightbox();closeLayerModal();}
+  const lb=document.getElementById('lightbox').classList.contains('open');
+  if(lb && e.key==='ArrowLeft') stepLightbox(-1);
+  if(lb && e.key==='ArrowRight') stepLightbox(1);
+});
+document.addEventListener('click',e=>{
+  const share=e.target.closest('[data-share]');
+  if(share){e.preventDefault();sharePoint(POINTS.find(p=>p.id===share.dataset.share));}
+  const photo=e.target.closest('[data-photo]');
+  if(photo){e.preventDefault();openLightbox(Number(photo.dataset.photo));}
+});
+
+/* sheet drag */
+let dragStartY=0, dragStartH=0, dragging=false;
+const grab=document.getElementById('sheetGrab');
+grab.addEventListener('pointerdown',e=>{
+  if(!window.matchMedia('(max-width:860px)').matches)return;
+  dragging=true; dragStartY=e.clientY; dragStartH=panel.getBoundingClientRect().height;
+  panel.style.transition='none'; grab.setPointerCapture(e.pointerId);
+});
+grab.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const h=Math.max(170,Math.min(window.innerHeight*.9, dragStartH+(dragStartY-e.clientY)));
+  panel.style.height=h+'px'; updateSheetOffset();
+});
+function endDrag(){
+  if(!dragging)return; dragging=false; panel.style.transition='';
+  const h=panel.getBoundingClientRect().height, full=window.innerHeight*.89, half=window.innerHeight*.52, peek=192;
+  const nearest=[[Math.abs(h-full),'full'],[Math.abs(h-half),'half'],[Math.abs(h-peek),'peek']].sort((a,b)=>a[0]-b[0])[0][1];
+  setSheet(nearest);
+}
+grab.addEventListener('pointerup',endDrag);
+grab.addEventListener('pointercancel',endDrag);
+window.addEventListener('resize',()=>{updateSheetOffset();if(!window.matchMedia('(max-width:860px)').matches){panel.style.height='';}});
+if(window.ResizeObserver){ new ResizeObserver(()=>updateSheetOffset()).observe(panel); }
+
+/* deep link ?point=id */
+const params=new URLSearchParams(location.search);
+if(params.get('point')){
+  const p=POINTS.find(x=>x.id===params.get('point'));
+  if(p){setTimeout(()=>{selectPoint(p,true);},500);}
+}
+
+/* init */
+renderChips();renderList();renderPhotos();setTab('points');updateSheetOffset();
+if(window.matchMedia('(max-width:860px)').matches) setSheet('half');
+setTimeout(()=>{map.invalidateSize();map.fitBounds(bounds,{paddingTopLeft:[26,80],paddingBottomRight:[26,window.matchMedia('(max-width:860px)').matches?260:40],maxZoom:13});},250);
 </script>
 </body>
 </html>
